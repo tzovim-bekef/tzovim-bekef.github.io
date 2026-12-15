@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צובעים בכיף</title>
+<meta name="description" content="דפי צביעה לילדים בגילאי 3 עד 8, מוכנים להדפסה בלחיצה">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="צובעים בכיף">
+<meta property="og:title" content="צובעים בכיף 🖍️">
+<meta property="og:description" content="דפי צביעה לילדים בגילאי 3 עד 8, מוכנים להדפסה בלחיצה">
+<meta property="og:url" content="https://tzovim-bekef.github.io/">
+<meta property="og:image" content="https://tzovim-bekef.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#fff8ec;--card:#ffffff;--ink:#2b2f3a;--soft:#6b6f7b;--sun:#ffc93c;--sun2:#ffa94d;--coral:#ff7a6b;--sky:#5ea8f0;--mint:#7fcf9f;--line:#f1e3c8;--r:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Rubik","Varela Round","Noto Sans Hebrew","Segoe UI",Arial,sans-serif;font-size:16px}
+header{background:linear-gradient(135deg,var(--sun),var(--sun2));padding:18px 22px 26px;position:relative;overflow:hidden}
+header .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px}
+header h1{margin:0;font-size:36px;font-weight:800;letter-spacing:.5px;color:#3a2a10}
+header p{margin:2px 0 0;font-size:17px;color:#5a4320}
+header .dots{position:absolute;inset:auto 0 -2px 0;height:18px;background:radial-gradient(circle at 10px 0,var(--bg) 10px,transparent 11px) 0 0/20px 18px repeat-x}
+.logo{width:64px;height:64px;flex:none}
+main{max-width:1180px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+aside{display:flex;flex-direction:column;gap:14px}
+.step{background:var(--card);border-radius:var(--r);padding:14px 14px 16px;box-shadow:0 2px 0 var(--line)}
+.step h2{margin:0 0 10px;font-size:19px;display:flex;align-items:center;gap:8px}
+.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+.n1{background:var(--coral)}.n2{background:var(--sky)}.n3{background:var(--mint)}.n4{background:var(--sun2)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border:2px solid var(--line);background:#fffdf7;border-radius:999px;padding:7px 12px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.tv[aria-pressed=false]{border-color:#c9b8ff;background:#f4efff}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:380px;overflow:auto;padding:2px}
+.tile{position:relative;border:3px solid transparent;background:#fff6e0;border-radius:16px;padding:6px 4px 4px;cursor:pointer;font:inherit;color:var(--ink);text-align:center}
+.tile svg{width:100%;height:78px;display:block}
+.tile span{display:block;font-size:14px;line-height:1.2;margin-top:2px}
+.tile[aria-pressed=true]{border-color:var(--coral);background:#fff}
+.heart{position:absolute;top:3px;left:5px;font-size:18px;line-height:1;cursor:pointer;color:#b9a888;background:none;border:0;padding:2px}
+.heart.on{color:var(--coral)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg.three{grid-template-columns:1fr 1fr 1fr}
+.opt.small{padding:8px 4px}.opt.small b{font-size:15px}
+.opt{border:3px solid var(--line);background:#fffdf7;border-radius:14px;padding:10px 6px;font:inherit;cursor:pointer;color:var(--ink);text-align:center}
+.opt b{display:block;font-size:16px}.opt small{color:var(--soft);font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--sky);background:#eef6ff}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.row label{font-size:15px}
+.row input[type=text]{flex:1;min-width:140px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit}
+.hint{color:var(--soft);font-size:13px;margin:6px 0 0}
+.stage{display:flex;flex-direction:column;gap:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 18px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.b-print{background:var(--coral);color:#fff}.b-new{background:var(--sky);color:#fff}.b-rand{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.msg{background:#fff3d6;border-radius:12px;padding:8px 12px;font-size:14px;display:none}
+.paper-wrap{background:#efe6d2;border-radius:var(--r);padding:16px;display:flex;justify-content:center}
+.paper{width:min(100%,620px);aspect-ratio:210/297;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.12);padding:5% 6%;display:flex;flex-direction:column;align-items:center;color:#222}
+.p-title{font-size:clamp(28px,6vw,52px);font-weight:800;color:#fff;-webkit-text-stroke:2px #222;paint-order:stroke;margin:0;text-align:center;line-height:1.15}
+.p-name{width:100%;display:flex;justify-content:space-between;font-size:clamp(13px,2.2vw,18px);margin:6px 0 4px;gap:10px}
+.p-name span{flex:1;border-bottom:2px dotted #888;text-align:center}
+.p-art{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.p-art svg{width:100%;height:100%;max-height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:clamp(11px,1.8vw,15px);margin-top:6px}
+.legend i{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;border:2px solid #222;font-style:normal;font-weight:800;margin-left:4px;background:#fff}
+.legend .sw{display:inline-block;width:1.2em;height:1.2em;border-radius:4px;border:1.5px solid #222;vertical-align:middle;margin-left:3px}
+.p-foot{font-size:11px;color:#999;margin-top:4px}
+.tvbox{background:var(--card);border-radius:var(--r);padding:12px 14px;box-shadow:0 2px 0 var(--line)}
+.tvbox summary{cursor:pointer;font-weight:700;font-size:17px}
+.tvbox[open] summary{margin-bottom:8px}
+.tvchars{display:flex;flex-wrap:wrap;gap:6px}
+.tvchars .chip[aria-pressed=false]{border-color:#c9b8ff;background:#f4efff}
+.tvpages{margin-top:10px}
+.tvp{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.tvp a{display:flex;flex-direction:column;gap:4px;background:#f8f5ff;border-radius:12px;padding:8px;color:#3b2a86;text-decoration:none;font-size:14px;border:2px solid #ece4ff}
+.tvp a img{width:100%;height:92px;object-fit:cover;object-position:top;border-radius:8px;background:#fff}
+.tvp .kind{font-size:12px;color:#7a6fa8}
+.card-front{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;min-height:0}
+.card-fold{width:100%;border-top:2px dashed #999;text-align:center;font-size:12px;color:#888;margin:6px 0 10px;line-height:0}
+.card-fold span{background:#fff;padding:0 8px}
+.card-in{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;gap:16px;font-size:clamp(14px,2.6vw,22px);padding:0 6%}
+.card-in .ln{border-bottom:2px dotted #888;height:1.6em}
+.card-title{font-size:clamp(22px,4.6vw,40px)}
+.tvcard{background:#fff;border-radius:16px;padding:12px;border:2px solid #e6dcff}
+.tvcard h3{margin:0 0 6px;font-size:18px}
+.tvcard a{display:inline-block;margin:4px 0 0 6px;background:#f4efff;border-radius:999px;padding:6px 12px;color:#3b2a86;text-decoration:none;font-size:14px}
+details.guide{background:var(--card);border-radius:var(--r);padding:12px 14px}
+details.guide summary{cursor:pointer;font-weight:700;font-size:17px}
+details.guide li{margin:6px 0}
+footer{max-width:1180px;margin:10px auto 30px;padding:14px;color:var(--soft);font-size:13px;text-align:center;border-top:2px dashed var(--line)}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff}
+ header,aside,.bar,.msg,footer,details{display:none!important}
+ main{display:block;margin:0;padding:0;max-width:none}
+ .paper-wrap{background:none;padding:0;border-radius:0}
+ .paper{width:210mm;height:297mm;box-shadow:none;padding:12mm 14mm;aspect-ratio:auto}
+ .p-title{font-size:40pt}.p-name{font-size:15pt}.legend{font-size:12pt}
+ .legend .sw{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><g transform="rotate(-35 32 32)"><rect x="26" y="8" width="12" height="38" rx="3" fill="#ff7a6b" stroke="#2b2f3a" stroke-width="2.5"/><path d="M26 46L32 58L38 46z" fill="#ffd9a8" stroke="#2b2f3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 53L32 58L34 53z" fill="#2b2f3a"/><path d="M26 16H38M26 38H38" stroke="#2b2f3a" stroke-width="2.5"/></g><path d="M12 46q8 8 16 0q8 -8 16 0q6 6 10 2" fill="none" stroke="#5ea8f0" stroke-width="4" stroke-linecap="round"/></svg>
+<div><h1>צובעים בכיף</h1><p>דפי צביעה שמחים לילדים, מוכנים להדפסה בלחיצה</p></div>
+</div><div class="dots"></div></header>
+
+<main>
+<aside>
+ <section class="step"><h2><span class="num n1">1</span>מה נצייר היום?</h2>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+ <section class="step" id="s2"><h2><span class="num n2">2</span>לאיזה גיל?</h2>
+  <div class="seg">
+   <button class="opt" data-l="0" aria-pressed="true"><b>קל</b><small>גיל 3 עד 4: קווים עבים ושטחים גדולים</small></button>
+   <button class="opt" data-l="1" aria-pressed="false"><b>מאתגר</b><small>גיל 5 עד 8: יותר פרטים ונוף מסביב</small></button>
+  </div>
+ </section>
+ <section class="step" id="s3"><h2><span class="num n3">3</span>איזה דף?</h2>
+  <div class="seg three">
+   <button class="opt" data-m="page" aria-pressed="true"><b>צביעה</b><small>צובעים חופשי</small></button>
+   <button class="opt" data-m="cbn" aria-pressed="false"><b>לפי מספרים</b><small>כל מספר הוא צבע</small></button>
+   <button class="opt" data-m="dots" aria-pressed="false"><b>חיבור נקודות</b><small>מחברים ואז צובעים</small></button>
+   <button class="opt" data-m="trace" aria-pressed="false"><b>עוקבים בקו</b><small>מעבירים עיפרון על הקווקוו</small></button>
+   <button class="opt" data-m="half" aria-pressed="false"><b>משלימים חצי</b><small>חצי מצויר, את החצי השני משלימים</small></button>
+   <button class="opt" data-m="card" aria-pressed="false"><b>כרטיס ברכה</b><small>מקפלים לחצי ונותנים במתנה</small></button>
+  </div>
+  <p class="hint" id="dotsHint"></p>
+ </section>
+ <section class="step" id="s4"><h2><span class="num n4">4</span>נגיעה אישית</h2>
+  <div class="row"><label for="kid">שם הילד או הילדה</label><input type="text" id="kid" placeholder="למשל נועה" maxlength="20"></div>
+  <div class="row"><label><input type="checkbox" id="showTitle" checked> שם הציור בראש הדף, באותיות לצביעה</label></div>
+  <div class="row"><label><input type="checkbox" id="showDate"> שורת תאריך</label></div>
+  <div class="row" id="cardRow" hidden><label for="greet">ברכה לכרטיס</label><select id="greet" style="flex:1;border:2px solid var(--line);border-radius:12px;padding:8px;font:inherit"><option>מזל טוב!</option><option>יום הולדת שמח!</option><option>תודה רבה!</option><option>אוהבים אותך!</option><option>חג שמח!</option><option>החלמה מהירה!</option><option>ברוכים הבאים!</option></select></div>
+  <div class="row" id="cardTo" hidden><label for="to">למי?</label><input type="text" id="to" placeholder="למשל סבתא" maxlength="20"></div>
+ </section>
+ <details class="tvbox" id="tvbox"><summary>📺 דמויות מהטלוויזיה: דפים רשמיים להדפסה</summary>
+  <p class="hint" style="margin-top:0">את הדמויות האלה אנחנו לא מציירים בעצמנו, כי הן שייכות לחברות. בוחרים דמות ורואים את הדפים שהחברה עצמה נותנת להדפסה בבית. רק דפי צביעה, פעילות ויצירה, בלי אתרי משחקים.</p>
+  <div class="tvchars" id="tvchars"></div>
+  <div class="tvpages" id="tv"></div>
+ </details>
+ <details class="guide"><summary>איך עובדים?</summary><ol>
+  <li>בוחרים ציור. לב קטן מוסיף אותו לאהובים שלנו.</li>
+  <li>בוחרים גיל: קל לקטנטנים, מאתגר לגדולים.</li>
+  <li>בוחרים סוג דף: צביעה, לפי מספרים, חיבור נקודות, עוקבים בקו, משלימים חצי או כרטיס ברכה. מוסיפים שם אם רוצים.</li>
+  <li>דף חדש מסדר את הציור אחרת, ואז מדפיסים. זה מתאים למדפסת שחור לבן.</li>
+ </ol></details>
+</aside>
+
+<section class="stage">
+ <div class="bar">
+  <button class="btn b-print" id="print">🖨 הדפסה</button>
+  <button class="btn b-new" id="variant">דף חדש</button>
+  <button class="btn b-rand" id="rand">תפתיעו אותי</button>
+ </div>
+ <div class="msg" id="msg"></div>
+ <div class="paper-wrap"><div class="paper" id="paper"></div></div>
+</section>
+</main>
+<footer>כל הציורים באתר מצוירים במיוחד בשבילנו. הדמויות מהטלוויזיה שייכות לבעלי הזכויות שלהן ומוצגות מהאתרים הרשמיים שלהן. האתר לא קשור לבעלי הזכויות של הדמויות האלה. לשימוש אישי בלבד, בלי מטרות רווח.</footer>
+
+<script>
+// shared parts for nicer characters
+const P={};
+// big cute eyes. lash: girls. look: pupils shift.
+P.eyes=(x,y,d=11,s=1,lash=false)=>{
+  const e=(cx,side)=>`<ellipse cx="${cx}" cy="${y}" rx="${4.2*s}" ry="${5.4*s}" fill="#222" stroke="none"/><circle cx="${cx+1.3*s}" cy="${y-2*s}" r="${1.7*s}" fill="#fff" stroke="none"/><circle cx="${cx-1.4*s}" cy="${y+2*s}" r="${.8*s}" fill="#fff" stroke="none"/>`+
+   (lash?`<path d="M${cx+side*3.6*s} ${y-3.6*s}l${side*2.6*s} ${-2*s}M${cx+side*4.3*s} ${y-1.2*s}l${side*3*s} ${-.6*s}" stroke-width="1.6"/>`:'');
+  return e(x-d,-1)+e(x+d,1);
+};
+P.eye=(x,y,s=1,lash=false)=>`<ellipse cx="${x}" cy="${y}" rx="${4.2*s}" ry="${5.4*s}" fill="#222" stroke="none"/><circle cx="${x+1.3*s}" cy="${y-2*s}" r="${1.7*s}" fill="#fff" stroke="none"/>`+(lash?`<path d="M${x+3.6*s} ${y-3.6*s}l${2.6*s} ${-2*s}M${x-1*s} ${y-5.4*s}l${-.6*s} ${-3*s}M${x+2*s} ${y-5*s}l${1*s} ${-2.8*s}" stroke-width="1.6"/>`:'');
+P.brows=(x,y,d=11,s=1)=>`<path d="M${x-d-3.5*s} ${y}q${3.5*s} ${-2.4*s} ${7*s} 0M${x+d-3.5*s} ${y}q${3.5*s} ${-2.4*s} ${7*s} 0" stroke-width="1.6"/>`;
+P.mouth=(x,y,w=6,open=false)=>open?`<path d="M${x-w} ${y}q${w} ${w*1.4} ${w*2} 0z" fill="{red}"/><path d="M${x-w*.55} ${y+w*.62}q${w*.55} -${w*.38} ${w*1.1} 0" stroke-width="1.4"/>`:`<path d="M${x-w} ${y}q${w} ${w*.9} ${w*2} 0"/>`;
+P.cheeks=(x,y,d=17,r=4.2)=>`<ellipse cx="${x-d}" cy="${y}" rx="${r}" ry="${r*.7}" fill="{lpink}" stroke-width="1.2"/><ellipse cx="${x+d}" cy="${y}" rx="${r}" ry="${r*.7}" fill="{lpink}" stroke-width="1.2"/>`;
+P.nose=(x,y)=>`<path d="M${x-1.6} ${y}q1.6 1.6 3.2 0" stroke-width="1.6"/>`;
+P.girlFace=(x,y,s=1)=>P.eyes(x,y,10.5*s,s*1.18,true)+P.brows(x,y-9*s,10.5*s,s)+P.nose(x,y+6*s)+P.mouth(x,y+11*s,5.2*s)+P.cheeks(x,y+8*s,17*s);
+P.animalFace=(x,y,s=1,open=false)=>P.eyes(x,y,12*s,s*1.15)+P.mouth(x,y+14*s,5*s,open);
+P.hand=(x,y,r=5.2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="{skin}"/>`;
+// skirt with scalloped hem: from waist (wl..wr at wy) to hem (hl..hr at hy)
+P.skirt=(wl,wr,wy,hl,hr,hy,k,n=6)=>{let p=`M${wl} ${wy}Q${wl-10} ${(wy+hy)/2} ${hl} ${hy}`;const w=(hr-hl)/n;for(let i=0;i<n;i++)p+=`q${w/2} ${9} ${w} 0`;p+=`Q${wr+10} ${(wy+hy)/2} ${wr} ${wy}z`;return `<path d="${p}" fill="{${k}}"/>`};
+P.heart=(x,y,s,k='red')=>`<path d="M${x} ${y+s*.9}C${x-s*1.4} ${y-s*.1} ${x-s*.7} ${y-s*1.1} ${x} ${y-s*.35}C${x+s*.7} ${y-s*1.1} ${x+s*1.4} ${y-s*.1} ${x} ${y+s*.9}z" fill="{${k}}"/>`;
+P.dots=(pts,r=1.6)=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#222" stroke="none"/>`).join('');
+
+// art library: drawings in a 200x200 box. fill="{key}" marks a colorable area.
+const F=(k)=>`fill="{${k}}"`;
+const eyes=(x,y,d=9,r=3.2)=>`<circle cx="${x-d}" cy="${y}" r="${r}" fill="#222" stroke="none"/><circle cx="${x+d}" cy="${y}" r="${r}" fill="#222" stroke="none"/><circle cx="${x-d+1.1}" cy="${y-1.2}" r="${r*.32}" fill="#fff" stroke="none"/><circle cx="${x+d+1.1}" cy="${y-1.2}" r="${r*.32}" fill="#fff" stroke="none"/>`;
+const smile=(x,y,w=7)=>`<path d="M${x-w} ${y}q${w} ${w*.8} ${w*2} 0"/>`;
+const cheeks=(x,y,d=15)=>`<circle cx="${x-d}" cy="${y}" r="4" ${F('lpink')}/><circle cx="${x+d}" cy="${y}" r="4" ${F('lpink')}/>`;
+const star=(x,y,r,k='gold')=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}return `<path d="${p}z" ${F(k)}/>`};
+const flower=(x,y,r=5,k='pink',c='yellow')=>{let s='';for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;s+=`<circle cx="${(x+r*1.1*Math.cos(a)).toFixed(1)}" cy="${(y+r*1.1*Math.sin(a)).toFixed(1)}" r="${r*.75}" ${F(k)}/>`}return s+`<circle cx="${x}" cy="${y}" r="${r*.55}" ${F(c)}/>`};
+const bumps=(cx,cy,R,n,b)=>{let p='';for(let i=0;i<n;i++){const a1=i*2*Math.PI/n,a2=(i+1)*2*Math.PI/n,am=(a1+a2)/2;const P=(a,r)=>(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1);p+=(i?'':'M'+P(a1,R))+'Q'+P(am,R+b)+' '+P(a2,R)}return p+'z'};
+const cloud=(x,y,s=1)=>`<path d="M${x-22*s} ${y}q-2 -12 10 -12q4 -12 18 -8q10 -8 18 4q12 0 10 16z" ${F('white')}/>`;
+const tree=(x,y,s=1)=>`<rect x="${x-4*s}" y="${y-28*s}" width="${8*s}" height="${28*s}" ${F('brown')}/><path d="${bumps(x,y-44*s,16*s,8,5*s)}" ${F('green')}/>`;
+const pine=(x,y,s=1)=>`<rect x="${x-3*s}" y="${y-10*s}" width="${6*s}" height="${10*s}" ${F('brown')}/><path d="M${x} ${y-62*s}L${x+14*s} ${y-38*s}H${x+8*s}L${x+20*s} ${y-10*s}H${x-20*s}L${x-8*s} ${y-38*s}H${x-14*s}z" ${F('dgreen')}/>`;
+const sun=(x,y,r=12)=>{let s='';for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=`<path d="M${(x+(r+4)*Math.cos(a)).toFixed(1)} ${(y+(r+4)*Math.sin(a)).toFixed(1)}L${(x+(r+10)*Math.cos(a)).toFixed(1)} ${(y+(r+10)*Math.sin(a)).toFixed(1)}"/>`}return s+`<circle cx="${x}" cy="${y}" r="${r}" ${F('yellow')}/>`};
+const house=(x,y,s=1,k='orange')=>`<rect x="${x-16*s}" y="${y-28*s}" width="${32*s}" height="${28*s}" ${F(k)}/><path d="M${x-21*s} ${y-27*s}L${x} ${y-46*s}L${x+21*s} ${y-27*s}z" ${F('red')}/><rect x="${x-5*s}" y="${y-14*s}" width="${10*s}" height="${14*s}" ${F('brown')}/><rect x="${x-13*s}" y="${y-23*s}" width="${7*s}" height="${7*s}" ${F('lblue')}/><rect x="${x+6*s}" y="${y-23*s}" width="${7*s}" height="${7*s}" ${F('lblue')}/>`;
+const grass=(x,y)=>`<path d="M${x-6} ${y}l2 -8l2 8l2 -10l2 10l2 -7l2 7"/>`;
+
+// scenes: function(v) returns svg drawn behind the figure. side tells where free space is.
+const SC={
+space:v=>`<circle cx="${v%2?170:30}" cy="40" r="20" ${F('yellow')}/><circle cx="${v%2?164:24}" cy="34" r="4"/><circle cx="${v%2?176:36}" cy="48" r="3"/>`+star(v%2?30:170,30,7,'gold')+star(v%2?60:140,170,5,'gold')+star(18,120,5,'gold')+star(182,110,6,'gold')+star(v%2?150:50,186,4,'gold')+`<circle cx="${v%2?40:160}" cy="160" r="10" ${F('lblue')}/><path d="M${v%2?26:146} 162q14 -8 28 -4" stroke-width="1.6"/>`,
+party:v=>`<path d="M0 30Q50 52 100 30Q150 52 200 30" stroke-width="2"/>`+[10,34,58,82,118,142,166,190].map((x,i)=>{const y=34+Math.sin(x/32)*6+((x>100)?2:0);return `<path d="M${x-8} ${y}L${x+8} ${y}L${x} ${y+16}z" ${F(['red','yellow','blue','green','pink','purple','orange','lblue'][i])}/>`}).join('')+star(20,180,5,'gold')+star(180,176,6,'gold')+`<path d="M14 150l4 4M186 140l-4 6M30 120l6 0M172 96l4 4" stroke-width="1.6"/>`,
+forest:v=>`<path d="M0 176Q100 166 200 176V200H0z" ${F('green')}/>`+(v%2?sun(26,28):sun(174,28))+cloud(v%2?150:56,26,.8)+tree(18,178,1.1)+pine(186,180,1)+flower(40,186,4,'pink')+flower(166,190,4,'purple')+grass(60,194)+grass(140,196),
+castle:v=>`<path d="M0 182Q100 172 200 182V200H0z" ${F('green')}/>`+`<g transform="translate(${v%2?144:4} 58) scale(.56)"><rect x="0" y="40" width="22" height="70" ${F('gray')}/><rect x="78" y="40" width="22" height="70" ${F('gray')}/><rect x="22" y="60" width="56" height="50" ${F('gray')}/><path d="M-4 40L11 8L26 40z" ${F('purple')}/><path d="M74 40L89 8L104 40z" ${F('purple')}/><path d="M42 110V88Q50 78 58 88V110z" ${F('brown')}/></g>`+star(v%2?30:170,24,7)+star(v%2?62:140,14,4)+cloud(v%2?40:160,44,.7)+flower(22,190,4,'pink')+flower(180,190,4,'yellow','orange'),
+city:v=>`<path d="M0 182H200V200H0z" ${F('gray')}/>`+house(v%2?172:26,182,1.1,'orange')+house(v%2?26:174,182,.8,'lblue')+(v%2?sun(30,24,10):sun(170,24,10))+cloud(v%2?150:52,30,.7),
+room:v=>`<path d="M0 166H200V200H0z" ${F('orange')}/><path d="M0 166H200"/><rect x="${v%2?140:14}" y="18" width="46" height="40" ${F('lblue')}/><path d="M${v%2?163:37} 18V58M${v%2?140:14} 38H${v%2?186:60}"/><path d="M${v%2?136:10} 14Q${v%2?146:20} 40 ${v%2?134:8} 64L${v%2?136:10} 14z" ${F('pink')}/><rect x="${v%2?20:150}" y="26" width="32" height="26" ${F('yellow')}/>`+`<g class="d">${flower(v%2?36:166,39,5,'red')}</g><ellipse cx="100" cy="188" rx="80" ry="10" ${F('purple')}/>`,
+sea:v=>`<path d="M0 0H200V22Q190 16 180 22T160 22T140 22T120 22T100 22T80 22T60 22T40 22T20 22T0 22z" ${F('lblue')}/><path d="M0 186Q100 176 200 186V200H0z" ${F('yellow')}/><path d="M${v%2?180:18} 186Q${v%2?170:8} 160 ${v%2?182:20} 140Q${v%2?172:10} 120 ${v%2?180:18} 104" stroke-width="6"/><path d="M${v%2?14:186} 188Q${v%2?24:176} 164 ${v%2?12:188} 148"/><circle cx="${v%2?40:160}" cy="60" r="5"/><circle cx="${v%2?50:150}" cy="44" r="3.5"/><circle cx="${v%2?44:156}" cy="30" r="2.5"/>`+star(v%2?160:40,190,8,'orange'),
+sky:v=>`<path d="M0 186Q50 172 100 184T200 180V200H0z" ${F('green')}/>`+(v%2?sun(28,26):sun(172,26))+cloud(v%2?150:50,40)+cloud(v%2?60:140,72,.6)+`<path d="M${v%2?100:90} 22q4 -4 8 0q4 -4 8 0M${v%2?120:66} 36q3 -3 6 0q3 -3 6 0"/>`,
+rainbow:v=>`<path d="M0 186Q50 172 100 184T200 180V200H0z" ${F('green')}/><path d="M10 120A90 90 0 0 1 190 120H178A78 78 0 0 0 22 120z" ${F('red')}/><path d="M22 120A78 78 0 0 1 178 120H166A66 66 0 0 0 34 120z" ${F('yellow')}/><path d="M34 120A66 66 0 0 1 166 120H154A54 54 0 0 0 46 120z" ${F('blue')}/>`+cloud(24,122,.8)+cloud(176,122,.8)+star(v%2?30:170,20,6),
+savanna:v=>`<path d="M0 180Q100 170 200 180V200H0z" ${F('yellow')}/>`+(v%2?sun(30,30,14):sun(170,30,14))+`<g transform="translate(${v%2?176:24} 182)"><rect x="-4" y="-60" width="8" height="60" ${F('brown')}/><path d="M-30 -58Q0 -84 30 -58Q0 -66 -30 -58z" ${F('green')}/></g>`+grass(70,194)+grass(130,194),
+night:v=>`<path d="M0 182Q100 170 200 182V200H0z" ${F('dgreen')}/><path d="M${v%2?40:160} 18a18 18 0 1 0 14 30a14 14 0 1 1 -14 -30z" ${F('yellow')}/>`+star(v%2?150:44,26,6)+star(v%2?176:20,60,4)+star(v%2?120:76,14,3.5)+star(v%2?20:180,100,4),
+road:v=>`<path d="M0 172H200V200H0z" ${F('gray')}/><path d="M10 186H34M58 186H82M106 186H130M154 186H178" stroke-width="3"/>`+tree(v%2?182:18,172,.9)+(v%2?sun(30,26,10):sun(170,26,10))+cloud(v%2?130:70,30,.7),
+farm:v=>`<path d="M0 180Q100 172 200 180V200H0z" ${F('green')}/><g transform="translate(${v%2?150:8} 96)"><rect x="0" y="30" width="44" height="54" ${F('red')}/><path d="M-6 32L22 4L50 32z" ${F('brown')}/><rect x="15" y="58" width="14" height="26" ${F('brown')}/><path d="M0 42H44M0 54H44M0 66H44M10 30V42M30 42V54M10 54V66M30 66V78" stroke-width="1"/></g><path d="M${v%2?8:152} 170V150M${v%2?24:168} 170V150M${v%2?40:184} 170V150M${v%2?2:146} 156H${v%2?46:190}M${v%2?2:146} 166H${v%2?46:190}"/>`+(v%2?sun(30,28,10):sun(170,28,10)),
+};
+
+const ITEMS=[
+// ---------- fairy tales
+{id:'cind',c:'tales',n:'סִינְדֶּרֶלָּה',bg:'castle',
+f:`<path d="M70 62Q64 36 100 32Q136 36 130 62Q138 92 134 122Q124 130 116 118Q122 96 117 86H83Q78 96 84 118Q76 130 66 122Q62 92 70 62z" ${F('orange')}/>
+${P.skirt(88,112,124,38,162,188,'pink',8)}
+${P.skirt(91,109,124,56,144,160,'lpink',6)}
+<path d="M68 120q4 -4 8 0q4 -4 8 0M116 120q4 -4 8 0q4 -4 8 0" stroke-width="1.6"/>
+<rect x="95" y="82" width="10" height="11" ${F('skin')}/>
+<path d="M84 98Q76 112 78 128L86 128Q84 114 90 104z" ${F('skin')}/>
+<path d="M116 98Q130 104 134 92L128 86Q124 96 112 94z" ${F('skin')}/>
+<path d="M86 96Q100 102 114 96L112 124H88z" ${F('pink')}/>
+<path d="M86 96l-2 -8M114 96l2 -8" stroke-width="3"/>
+<rect x="86" y="120" width="28" height="8" rx="3" ${F('purple')}/>
+<path d="M100 124L88 116V132zM100 124L112 116V132z" ${F('purple')}/><circle cx="100" cy="124" r="3.5" ${F('purple')}/>
+${P.hand(82,130)}
+<path d="M124 84Q134 70 146 76Q150 84 144 88Q134 86 128 90z" ${F('lblue')}/><path d="M144 88l2 8" stroke-width="2.4"/>
+${P.hand(130,88)}
+<circle cx="100" cy="60" r="25" ${F('skin')}/>
+<path d="M75 60Q76 36 100 35Q124 36 125 58Q114 44 98 46Q86 48 75 60z" ${F('orange')}/>
+<path d="M84 38L88 26L94 34L100 22L106 34L112 26L116 38Q100 33 84 38z" ${F('gold')}/>
+${P.girlFace(100,64)}
+<g class="d">${P.heart(100,30,3.2,'red')}${P.heart(70,174,4,'red')}${P.heart(130,176,4,'red')}${P.heart(100,182,3.5,'red')}${star(66,146,3.5,'white')}${star(136,150,3.5,'white')}<path d="M72 80q-4 12 0 22M128 80q4 12 0 22" stroke-width="1.3"/><path d="M148 70l4 -4M152 80h5M140 66l1 -5" stroke-width="1.3"/></g>`},
+{id:'snow',c:'tales',n:'שִׁלְגִּיָּה',bg:'forest',
+f:`<rect x="88" y="176" width="10" height="12" rx="3" ${F('brown')}/><rect x="102" y="176" width="10" height="12" rx="3" ${F('brown')}/>
+${P.skirt(90,110,124,56,144,182,'red',6)}
+<path d="M88 126Q84 150 80 170Q100 178 120 170Q116 150 112 126z" ${F('white')}/>
+<path d="M94 148Q100 144 106 148V158Q100 162 94 158z" ${F('white')}/>
+<rect x="95" y="82" width="10" height="11" ${F('skin')}/>
+<path d="M84 98Q74 112 80 128L87 126Q83 114 89 104z" ${F('skin')}/>
+<path d="M116 98Q126 112 122 128L115 126Q118 114 111 104z" ${F('skin')}/>
+<path d="M80 96Q84 92 90 94L88 106Q80 106 80 96z" ${F('red')}/><path d="M120 96Q116 92 110 94L112 106Q120 106 120 96z" ${F('red')}/>
+<path d="M88 94Q100 100 112 94L112 126H88z" ${F('red')}/>
+<path d="M92 94L100 102L108 94" ${F('white')}/>
+<path d="M112 122H140L136 142Q126 146 116 142z" ${F('brown')}/><path d="M114 122Q126 104 138 122" stroke-width="2.6"/>
+<circle cx="120" cy="120" r="6" ${F('red')}/><circle cx="132" cy="120" r="6" ${F('red')}/><circle cx="126" cy="116" r="5.5" ${F('red')}/>
+${P.hand(82,129)}${P.hand(118,129)}
+<path d="M76 62Q72 92 78 118Q82 124 86 118Q82 92 84 70z" ${F('black')}/><path d="M124 62Q128 92 122 118Q118 124 114 118Q118 92 116 70z" ${F('black')}/>
+<circle cx="80" cy="120" r="3.5" ${F('yellow')}/><circle cx="120" cy="120" r="3.5" ${F('yellow')}/>
+<circle cx="100" cy="60" r="25" ${F('skin')}/>
+<path d="M75 62Q74 36 100 35Q126 36 125 62Q118 46 106 48Q100 54 94 48Q82 46 75 62z" ${F('black')}/>
+${[[78,46,'pink'],[86,38,'yellow'],[95,34,'pink'],[105,34,'yellow'],[114,38,'pink'],[122,46,'yellow']].map(([x,y,k])=>flower(x,y,4.2,k,'orange')).join('')}
+${P.girlFace(100,64)}
+<g class="d"><path d="M77 78l6 3M76 88l7 3M77 98l7 3M78 108l7 3M123 78l-6 3M124 88l-7 3M123 98l-7 3M122 108l-7 3" stroke-width="1.2"/>${P.heart(100,153,3,'red')}<path d="M62 140l4 4M138 136l-4 4M64 160l5 2M136 160l-5 2" stroke-width="1.2"/><path d="M118 132h20M120 138h16" stroke-width="1.2"/>${flower(60,182,4,'pink','yellow')}${flower(142,184,4,'yellow','orange')}</g>`},
+{id:'hood',c:'tales',n:'כִּפָּה אֲדֻמָּה',bg:'forest',
+f:`<path d="M66 74Q56 140 58 186H142Q144 140 134 74Q130 32 100 30Q70 32 66 74z" ${F('red')}/>
+${P.skirt(88,112,118,74,126,176,'blue',5)}
+<path d="M90 120H110L116 172Q100 178 84 172z" ${F('white')}/>
+<rect x="80" y="176" width="14" height="12" rx="4" ${F('brown')}/><rect x="106" y="176" width="14" height="12" rx="4" ${F('brown')}/>
+<path d="M84 92Q100 100 116 92L112 122H88z" ${F('blue')}/>
+<path d="M100 96L86 88V104zM100 96L114 88V104z" ${F('red')}/><circle cx="100" cy="96" r="3.5" ${F('red')}/>
+<path d="M86 100Q74 112 72 128L78 130Q80 116 90 108z" ${F('skin')}/>
+<path d="M48 126H86L80 152H54z" ${F('brown')}/><path d="M52 126Q67 102 82 126" stroke-width="3"/>
+${P.hand(78,128)}
+<path d="M56 126Q60 118 68 122Q72 114 80 120" ${F('white')}/>
+<circle cx="100" cy="66" r="24" ${F('skin')}/>
+<path d="M76 68Q76 40 100 40Q124 40 124 68Q118 50 100 54Q82 50 76 68z" ${F('brown')}/>
+<path d="M68 76Q66 36 100 34Q134 36 132 76Q128 44 100 42Q72 44 68 76z" ${F('red')}/>
+${P.girlFace(100,70,.95)}
+<g class="d"><path d="M56 134H82M57 141H81M60 126L58 152M68 126V152M76 126L78 152" stroke-width="1.1"/><path d="M94 132h12M92 144h16M94 156h12" stroke-width="1.2"/><circle cx="100" cy="150" r="3" stroke-width="1.2"/><path d="M70 150q-8 10 -10 30M130 150q8 10 10 30" stroke-width="1.2"/></g>`},
+{id:'pig',c:'tales',n:'חֲזִירוֹן',bg:'farm',
+f:`<path d="M72 66L64 34L96 52z" ${F('pink')}/><path d="M128 66L136 34L104 52z" ${F('pink')}/>
+<rect x="76" y="160" width="18" height="28" rx="7" ${F('pink')}/><rect x="106" y="160" width="18" height="28" rx="7" ${F('pink')}/>
+<path d="M76 184h18v4H76zM106 184h18v4h-18z" ${F('brown')}/>
+<path d="M142 140q16 -4 10 -16q-10 -2 -4 9" stroke-width="2.4"/>
+<ellipse cx="100" cy="140" rx="44" ry="36" ${F('pink')}/>
+<path d="M70 120H130V158Q100 168 70 158z" ${F('lblue')}/><path d="M80 104V122M120 104V122" stroke-width="4"/><circle cx="84" cy="128" r="3.5" ${F('yellow')}/><circle cx="116" cy="128" r="3.5" ${F('yellow')}/>
+<ellipse cx="60" cy="134" rx="9" ry="15" ${F('pink')}/><ellipse cx="140" cy="134" rx="9" ry="15" ${F('pink')}/>
+<circle cx="100" cy="82" r="36" ${F('pink')}/>
+<ellipse cx="100" cy="94" rx="15" ry="11" ${F('lpink')}/><ellipse cx="95" cy="94" rx="2.6" ry="4.2" fill="#222" stroke="none"/><ellipse cx="105" cy="94" rx="2.6" ry="4.2" fill="#222" stroke="none"/>
+${P.eyes(100,74,14,1.2)}${P.mouth(100,108,6)}${P.cheeks(100,94,26)}
+<g class="d"><path d="M74 48l6 10M126 48l-6 10" stroke-width="1.2"/><path d="M76 140q6 6 12 0M112 140q6 6 12 0" stroke-width="1.2"/><path d="M68 130h64" stroke-width="1.2"/></g>`},
+// ---------- our friends (original characters)
+{id:'dog',c:'friends',n:'פּוּצִי הַכַּבַּאי',bg:'city',
+f:`<path d="M128 168Q150 160 148 140" stroke-width="2.6"/>
+<path d="M70 188Q64 132 100 126Q136 132 130 188z" ${F('red')}/>
+<path d="M70 158H130M70 166H130" stroke-width="2"/><path d="M71 160H129V164H71z" ${F('yellow')}/>
+<ellipse cx="82" cy="187" rx="15" ry="7" ${F('black')}/><ellipse cx="118" cy="187" rx="15" ry="7" ${F('black')}/>
+<path d="M74 136Q60 150 70 168" ${F('red')}/><path d="M126 136Q144 146 150 128" stroke-width="2.4"/>
+<circle cx="70" cy="166" r="7" ${F('orange')}/>
+<path d="M144 132Q148 116 160 112L168 118Q162 126 154 136z" ${F('gray')}/><path d="M160 112q8 -8 14 -2" stroke-width="2.4"/><circle cx="178" cy="104" r="3"/><circle cx="184" cy="94" r="2.4"/><circle cx="176" cy="88" r="2"/>
+<path d="M64 74Q46 84 52 120Q68 118 74 94z" ${F('brown')}/><path d="M136 74Q154 84 148 120Q132 118 126 94z" ${F('brown')}/>
+<ellipse cx="100" cy="88" rx="36" ry="32" ${F('orange')}/>
+<ellipse cx="100" cy="104" rx="18" ry="13" ${F('white')}/><ellipse cx="100" cy="96" rx="7" ry="5" fill="#222" stroke="none"/><path d="M100 101V106"/>${P.mouth(100,106,6,true)}
+${P.eyes(100,82,13,1.2)}${P.cheeks(100,98,24)}
+<path d="M66 64Q68 30 100 28Q132 30 134 64Q100 56 66 64z" ${F('red')}/>
+<path d="M56 66Q100 52 144 66Q147 75 138 74Q100 62 62 74Q53 75 56 66z" ${F('red')}/>
+<path d="M92 34H108V52L100 58L92 52z" ${F('gold')}/>
+<g class="d"><path d="M88 136l-6 24M112 136l6 24" stroke-width="1.4"/><circle cx="100" cy="46" r="3.5" stroke-width="1.2"/><path d="M58 92l10 4M58 102l10 0M142 92l-10 4M142 102l-10 0" stroke-width="1.2"/></g>`},
+{id:'cat',c:'friends',n:'מִיצִי הַחֲתוּלָה',bg:'room',
+f:`<path d="M130 174Q172 170 166 126Q164 112 172 106Q182 114 176 128Q184 176 134 184z" ${F('orange')}/>
+<path d="M70 188Q62 130 100 124Q138 130 130 188z" ${F('orange')}/>
+<ellipse cx="100" cy="162" rx="17" ry="23" ${F('white')}/>
+<ellipse cx="84" cy="187" rx="13" ry="7" ${F('white')}/><ellipse cx="116" cy="187" rx="13" ry="7" ${F('white')}/>
+<path d="M66 76L62 30L96 58z" ${F('orange')}/><path d="M134 76L138 30L104 58z" ${F('orange')}/>
+<path d="M70 66L68 42L86 58zM130 66L132 42L114 58z" ${F('pink')}/>
+<ellipse cx="100" cy="86" rx="38" ry="33" ${F('orange')}/>
+<ellipse cx="100" cy="102" rx="18" ry="11" ${F('white')}/>
+${P.eyes(100,82,14,1.25,true)}
+<path d="M95 94H105L100 100z" ${F('pink')}/><path d="M100 100q-5 6 -10 2M100 100q5 6 10 2"/>
+${P.cheeks(100,96,26)}
+<path d="M124 56L110 48V64zM124 56L138 48V64z" ${F('purple')}/><circle cx="124" cy="56" r="4" ${F('purple')}/>
+<path d="M54 92L76 95M54 102L76 100M146 92L124 95M146 102L124 100" stroke-width="1.6"/>
+<g class="d"><path d="M86 56l4 10M100 54v10M114 56l-4 10" stroke-width="1.4"/><path d="M146 150q10 -4 14 -12M140 170q12 -2 18 -10" stroke-width="1.4"/><path d="M78 140q4 8 2 16M122 140q-4 8 -2 16" stroke-width="1.4"/><circle cx="114" cy="56" r="1.5"/><circle cx="134" cy="56" r="1.5"/></g>`},
+{id:'bear',c:'friends',n:'דּוּבִּי',bg:'sky',
+f:`<path d="M146 126Q150 96 162 66" stroke-width="2"/><ellipse cx="166" cy="44" rx="17" ry="21" ${F('red')}/><path d="M162 65L170 65L166 59z" ${F('red')}/>
+<circle cx="68" cy="48" r="15" ${F('brown')}/><circle cx="132" cy="48" r="15" ${F('brown')}/><circle cx="68" cy="48" r="8" ${F('orange')}/><circle cx="132" cy="48" r="8" ${F('orange')}/>
+<ellipse cx="78" cy="182" rx="18" ry="10" ${F('brown')}/><ellipse cx="122" cy="182" rx="18" ry="10" ${F('brown')}/>
+<ellipse cx="78" cy="182" rx="9" ry="5" ${F('orange')}/><ellipse cx="122" cy="182" rx="9" ry="5" ${F('orange')}/>
+<ellipse cx="100" cy="146" rx="40" ry="36" ${F('brown')}/>
+<ellipse cx="100" cy="152" rx="23" ry="22" ${F('orange')}/>
+<path d="M66 118Q48 132 58 152Q68 156 72 142z" ${F('brown')}/><path d="M133 118Q150 118 150 130L141 136Q138 128 128 136z" ${F('brown')}/>
+<path d="M72 110Q100 124 128 110L124 122Q100 132 76 122z" ${F('blue')}/><path d="M100 118L88 110V128zM100 118L112 110V128z" ${F('blue')}/><circle cx="100" cy="119" r="4" ${F('blue')}/>
+<circle cx="100" cy="78" r="37" ${F('brown')}/>
+<ellipse cx="100" cy="94" rx="17" ry="13" ${F('orange')}/><ellipse cx="100" cy="87" rx="7" ry="5" fill="#222" stroke="none"/><path d="M100 92V96"/>${P.mouth(100,97,6)}
+${P.eyes(100,72,14,1.2)}${P.cheeks(100,90,26)}
+<g class="d">${P.heart(100,152,8,'red')}<path d="M66 96l-6 2M68 104l-6 4M134 96l6 2M132 104l6 4" stroke-width="1.2"/><path d="M160 34q4 -4 8 -2" stroke-width="1.4"/><path d="M90 112l-3 3M110 112l3 3" stroke-width="1.2"/></g>`},
+
+// ---------- animals
+{id:'lion',c:'animals',n:'אַרְיֵה',bg:'savanna',
+f:`<path d="M126 170Q160 174 160 142" stroke-width="3"/><path d="M160 142q-8 -10 2 -16q10 4 6 14z" ${F('orange')}/>
+<path d="M70 188Q66 134 100 130Q134 134 130 188z" ${F('yellow')}/>
+<ellipse cx="100" cy="164" rx="16" ry="20" ${F('white')}/>
+<ellipse cx="82" cy="187" rx="14" ry="7" ${F('yellow')}/><ellipse cx="118" cy="187" rx="14" ry="7" ${F('yellow')}/>
+<path d="${bumps(100,80,46,14,11)}" ${F('orange')}/>
+<circle cx="72" cy="52" r="10" ${F('yellow')}/><circle cx="128" cy="52" r="10" ${F('yellow')}/><circle cx="72" cy="52" r="5" ${F('pink')}/><circle cx="128" cy="52" r="5" ${F('pink')}/>
+<circle cx="100" cy="82" r="35" ${F('yellow')}/>
+<ellipse cx="91" cy="99" rx="11" ry="8.5" ${F('white')}/><ellipse cx="109" cy="99" rx="11" ry="8.5" ${F('white')}/>
+<path d="M93 89H107L100 97z" ${F('brown')}/>
+${P.eyes(100,76,13,1.2)}${P.mouth(100,106,6)}${P.cheeks(100,92,25)}
+<path d="M88 62q4 -3 8 0M104 62q4 -3 8 0" stroke-width="1.6"/>
+<g class="d">${P.dots([[88,98],[92,102],[86,103],[112,98],[108,102],[114,103]],1.1)}<path d="M66 120q-8 6 -6 14M134 120q8 6 6 14M62 60q-8 -4 -12 2M138 60q8 -4 12 2" stroke-width="1.3"/><path d="M90 150q10 6 20 0M84 182v6M116 182v6" stroke-width="1.3"/></g>`},
+{id:'eleph',c:'animals',n:'פִּיל',bg:'savanna',
+f:`<path d="M162 118q16 4 12 20" stroke-width="3"/><path d="M174 136l4 6l-6 -1z" ${F('gray')}/>
+<rect x="74" y="146" width="22" height="40" rx="9" ${F('gray')}/><rect x="100" y="150" width="20" height="36" rx="9" ${F('gray')}/><rect x="126" y="150" width="20" height="36" rx="9" ${F('gray')}/><rect x="148" y="146" width="20" height="40" rx="9" ${F('gray')}/>
+<ellipse cx="120" cy="126" rx="52" ry="38" ${F('gray')}/>
+<path d="M84 112Q102 108 110 120Q104 138 84 136z" ${F('lblue')}/>
+<path d="M50 104Q30 132 36 166Q44 174 52 166Q50 140 64 116z" ${F('gray')}/>
+<circle cx="64" cy="92" r="33" ${F('gray')}/>
+<path d="M76 62Q122 56 118 104Q112 130 82 122Q92 96 76 62z" ${F('gray')}/>
+<path d="M84 72Q110 72 108 102Q104 116 88 114Q96 94 84 72z" ${F('pink')}/>
+${P.eyes(56,86,9,1.1)}${P.cheeks(56,100,12,3.6)}<path d="M46 110q4 6 10 4"/>
+<path d="M36 166q-6 4 -4 10q8 2 12 -6" ${F('gray')}/>
+<g class="d"><path d="M40 130h8M38 142h8M40 154h8" stroke-width="1.2"/><path d="M78 182h14M104 182h12M130 182h12M152 182h12" stroke-width="1.2"/><path d="M90 118q10 8 16 4" stroke-width="1.2"/><circle cx="96" cy="126" r="2"/></g>`},
+{id:'fish',c:'animals',n:'דָּג',bg:'sea',o:'M26 100Q76 40 138 92L178 64L170 100L178 136L138 108Q76 160 26 100z',
+f:`<path d="M80 62Q100 34 126 72z" ${F('yellow')}/><path d="M86 136Q100 162 118 128z" ${F('yellow')}/>
+{O}
+<path d="M90 70Q100 100 90 130" stroke-width="2.4"/><path d="M110 74Q120 100 110 126" ${F('yellow')}/>
+<circle cx="56" cy="92" r="11" ${F('white')}/><ellipse cx="54" cy="92" rx="5.5" ry="6.5" fill="#222" stroke="none"/><circle cx="56" cy="89" r="2" fill="#fff" stroke="none"/>
+<path d="M34 108q8 6 16 0"/><circle cx="44" cy="102" r="3.5" ${F('lpink')}/>
+<g class="d"><path d="M124 88q6 6 0 12M124 104q6 6 0 12M134 96q6 6 0 12" stroke-width="1.4"/><path d="M150 84L170 76M150 100H172M150 116L170 124" stroke-width="1.4"/><path d="M96 58l6 10M106 54l4 12" stroke-width="1.2"/></g>`,ok:'orange'},
+{id:'owl',c:'animals',n:'יַנְשׁוּף',bg:'night',
+f:`<path d="M24 178Q100 170 176 178" stroke-width="9" stroke="#222"/><path d="M26 178Q100 170 174 178" stroke-width="5" stroke="#fff"/>
+<path d="M66 56L56 24L88 44z" ${F('brown')}/><path d="M134 56L144 24L112 44z" ${F('brown')}/>
+<ellipse cx="100" cy="112" rx="48" ry="64" ${F('brown')}/>
+<ellipse cx="100" cy="134" rx="29" ry="38" ${F('orange')}/>
+<path d="M54 96Q34 130 58 164Q68 132 64 100zM146 96Q166 130 142 164Q132 132 136 100z" ${F('brown')}/>
+<path d="M60 92Q62 64 80 66Q100 70 100 80Q100 70 120 66Q138 64 140 92Q120 108 100 96Q80 108 60 92z" ${F('yellow')}/>
+<circle cx="80" cy="86" r="15" ${F('white')}/><circle cx="120" cy="86" r="15" ${F('white')}/>
+<circle cx="82" cy="88" r="8" fill="#222" stroke="none"/><circle cx="118" cy="88" r="8" fill="#222" stroke="none"/><circle cx="85" cy="84" r="2.8" fill="#fff" stroke="none"/><circle cx="121" cy="84" r="2.8" fill="#fff" stroke="none"/>
+<path d="M93 100H107L100 113z" ${F('orange')}/>
+<path d="M84 172l-4 8M90 172v8M110 172v8M116 172l4 8" stroke-width="2.4"/>
+<g class="d"><path d="M88 122l6 6l6 -6l6 6l6 -6M84 138l6 6l6 -6l6 6l6 -6l6 6l6 -6M88 154l6 6l6 -6l6 6l6 -6" stroke-width="1.4"/><path d="M60 120l6 4M60 134l6 4M140 120l-6 4M140 134l-6 4" stroke-width="1.3"/></g>`},
+{id:'giraffe',c:'animals',n:"גִּ'ירָפָה",bg:'savanna',
+f:`<path d="M84 52V36M104 52V36" stroke-width="3"/><circle cx="84" cy="34" r="4.5" ${F('brown')}/><circle cx="104" cy="34" r="4.5" ${F('brown')}/>
+<rect x="84" y="150" width="14" height="38" rx="6" ${F('yellow')}/><rect x="104" y="152" width="14" height="36" rx="6" ${F('yellow')}/><rect x="126" y="152" width="14" height="36" rx="6" ${F('yellow')}/><rect x="146" y="150" width="14" height="38" rx="6" ${F('yellow')}/>
+<path d="M164 128q14 6 10 22" stroke-width="2.6"/>
+<ellipse cx="122" cy="134" rx="44" ry="24" ${F('yellow')}/>
+<path d="M84 72L98 72L104 128L78 132z" ${F('yellow')}/>
+<path d="M100 74Q108 92 104 128" stroke-width="5" stroke="#222"/><path d="M100 74Q108 92 104 128" stroke-width="2" stroke="#fff"/>
+<ellipse cx="62" cy="60" rx="10" ry="6" transform="rotate(-20 62 60)" ${F('yellow')}/><ellipse cx="124" cy="58" rx="10" ry="6" transform="rotate(20 124 58)" ${F('yellow')}/>
+<ellipse cx="94" cy="64" rx="26" ry="22" ${F('yellow')}/>
+<ellipse cx="94" cy="80" rx="18" ry="11" ${F('orange')}/><circle cx="88" cy="78" r="1.8" fill="#222" stroke="none"/><circle cx="100" cy="78" r="1.8" fill="#222" stroke="none"/>
+${P.eyes(94,60,10,1.05)}<path d="M88 85q6 4 12 0"/>
+<path d="M88 102l8 -2l2 8l-8 2zM90 118l8 -2l2 8l-8 2zM112 126l10 -2l2 10l-10 2zM132 120l10 0l0 10l-10 0zM146 132l8 -2l2 8l-8 2zM118 140l8 0l0 8l-8 0z" ${F('orange')}/>
+<g class="d"><path d="M86 184h12M104 184h14M126 184h14M146 184h14" stroke-width="1.2"/><path d="M80 46q4 -4 8 0" stroke-width="1.2"/></g>`},
+// ---------- farm
+{id:'cow',c:'farm',n:'פָּרָה',bg:'farm',
+f:`<path d="M160 118q14 8 8 26" stroke-width="2.6"/><path d="M168 144l-4 8l8 -2z" ${F('black')}/>
+<rect x="70" y="148" width="18" height="40" rx="7" ${F('white')}/><rect x="94" y="152" width="18" height="36" rx="7" ${F('white')}/><rect x="122" y="152" width="18" height="36" rx="7" ${F('white')}/><rect x="144" y="148" width="18" height="40" rx="7" ${F('white')}/>
+<path d="M70 182h18v6H70zM94 182h18v6H94zM122 182h18v6h-18zM144 182h18v6h-18z" ${F('black')}/>
+<ellipse cx="116" cy="130" rx="50" ry="32" ${F('white')}/>
+<path d="M100 104Q118 100 116 118Q104 128 94 118z" ${F('black')}/><path d="M140 120Q160 116 156 136Q140 144 134 132z" ${F('black')}/>
+<ellipse cx="112" cy="160" rx="12" ry="7" ${F('pink')}/>
+<path d="M48 56L36 48L46 64zM96 56L108 48L98 64z" ${F('yellow')}/>
+<ellipse cx="36" cy="72" rx="12" ry="7" transform="rotate(-20 36 72)" ${F('white')}/><ellipse cx="108" cy="72" rx="12" ry="7" transform="rotate(20 108 72)" ${F('white')}/>
+<ellipse cx="72" cy="82" rx="30" ry="28" ${F('white')}/>
+<path d="M58 64Q72 56 84 66Q78 76 64 74z" ${F('black')}/>
+<ellipse cx="72" cy="100" rx="22" ry="14" ${F('pink')}/><ellipse cx="64" cy="100" rx="3" ry="4.5" fill="#222" stroke="none"/><ellipse cx="80" cy="100" rx="3" ry="4.5" fill="#222" stroke="none"/>
+${P.eyes(72,78,12,1.1)}
+<path d="M66 108q6 4 12 0"/>
+<g class="d"><path d="M100 146q4 6 0 10M116 148q4 6 0 10" stroke-width="1.2"/><path d="M60 52q12 -8 24 0" stroke-width="1.2"/><circle cx="72" cy="122" r="5" ${F('gold')}/><path d="M58 112q14 10 28 0" stroke-width="1.6"/></g>`},
+{id:'chick',c:'farm',n:'תַּרְנְגֹלֶת',bg:'farm',
+f:`<path d="M90 172l-6 16M90 172l0 16M90 172l6 16M110 172l-6 16M110 172l0 16M110 172l6 16" stroke-width="2.6" stroke="#222"/>
+<path d="M132 98Q170 70 168 118Q166 140 144 140z" ${F('orange')}/><path d="M140 102Q160 92 160 120" stroke-width="1.6"/>
+<ellipse cx="104" cy="132" rx="44" ry="40" ${F('white')}/>
+<path d="M84 126Q104 116 120 132Q110 156 86 148z" ${F('white')}/>
+<path d="M78 46Q80 30 90 40Q94 26 102 38Q110 28 112 46z" ${F('red')}/>
+<circle cx="94" cy="72" r="28" ${F('white')}/>
+<path d="M64 76L50 82L64 88z" ${F('yellow')}/>
+<path d="M70 90q-4 10 4 14q6 -4 2 -12z" ${F('red')}/>
+${P.eyes(92,68,10,1.1)}${P.cheeks(92,82,15,3.6)}
+<g class="d"><path d="M92 132q8 4 16 0M90 140q10 4 20 0" stroke-width="1.3"/><path d="M138 150q6 -2 10 -8M140 158q8 -2 12 -10" stroke-width="1.3"/>${P.dots([[60,160],[150,170],[44,176]],1.6)}</g>`},
+{id:'sheep',c:'farm',n:'כִּבְשָׂה',bg:'farm',
+f:`<rect x="72" y="146" width="14" height="40" rx="6" ${F('black')}/><rect x="96" y="150" width="14" height="36" rx="6" ${F('black')}/><rect x="120" y="150" width="14" height="36" rx="6" ${F('black')}/><rect x="140" y="146" width="14" height="40" rx="6" ${F('black')}/>
+<path d="${bumps(114,124,40,13,9)}" ${F('white')}/>
+<path d="${bumps(62,58,18,8,6)}" ${F('white')}/>
+<ellipse cx="38" cy="86" rx="12" ry="6" transform="rotate(30 38 86)" ${F('black')}/><ellipse cx="96" cy="86" rx="12" ry="6" transform="rotate(-30 96 86)" ${F('black')}/>
+<ellipse cx="66" cy="90" rx="24" ry="27" ${F('black')}/>
+<path d="M50 70Q66 58 82 70Q72 66 66 72Q60 66 50 70z" ${F('white')}/>
+<circle cx="56" cy="86" r="8" ${F('white')}/><circle cx="76" cy="86" r="8" ${F('white')}/><circle cx="57" cy="87" r="4" fill="#222" stroke="none"/><circle cx="75" cy="87" r="4" fill="#222" stroke="none"/><circle cx="58" cy="85" r="1.5" fill="#fff" stroke="none"/><circle cx="76" cy="85" r="1.5" fill="#fff" stroke="none"/>
+<path d="M60 106q6 5 12 0" stroke="#fff"/><ellipse cx="66" cy="100" rx="4" ry="2.5" ${F('pink')}/>
+<g class="d"><path d="M96 112q6 -6 12 0M120 104q6 -6 12 0M106 132q6 -6 12 0M132 128q6 -6 12 0M90 140q6 -6 12 0" stroke-width="1.3"/>${flower(166,188,4,'yellow','orange')}</g>`},
+// ---------- sea
+{id:'turtle',c:'sea',n:'צָב',bg:'sea',
+f:`<ellipse cx="60" cy="150" rx="16" ry="9" transform="rotate(30 60 150)" ${F('green')}/><ellipse cx="146" cy="152" rx="16" ry="9" transform="rotate(-30 146 152)" ${F('green')}/>
+<ellipse cx="70" cy="104" rx="16" ry="9" transform="rotate(-30 70 104)" ${F('green')}/><path d="M166 130l14 6l-12 4z" ${F('green')}/>
+<ellipse cx="104" cy="132" rx="56" ry="22" ${F('yellow')}/>
+<path d="M50 130Q56 74 104 72Q152 74 158 130z" ${F('green')}/>
+<path d="M104 84l14 10v16l-14 10l-14 -10v-16z" ${F('dgreen')}/><path d="M70 112l14 -6l6 14l-8 10H66zM138 112l-14 -6l-6 14l8 10h14z" ${F('dgreen')}/>
+<circle cx="40" cy="108" r="20" ${F('green')}/>
+${P.eyes(40,104,8,1.05)}<path d="M30 116q6 5 12 0"/>${P.cheeks(40,112,13,3.2)}
+<g class="d"><path d="M76 92l8 6M132 92l-8 6M104 120v10M86 128h-10M122 128h10" stroke-width="1.3"/><path d="M58 140l4 4M146 142l-4 4" stroke-width="1.2"/></g>`},
+{id:'octo',c:'sea',n:'תְּמָנוּן',bg:'sea',
+f:`${[0,1,2,3,4,5].map(i=>{const x=58+i*17;const dir=i%2?1:-1;return `<path d="M${x} 120Q${x+dir*14} 150 ${x-dir*4} 170Q${x+dir*10} 186 ${x+dir*22} 172Q${x+dir*8} 168 ${x+dir*12} 150Q${x+dir*14} 134 ${x+12} 120z" ${F('purple')}/>`}).join('')}
+<path d="M52 122Q46 40 106 38Q166 40 160 122Q106 134 52 122z" ${F('purple')}/>
+${P.eyes(106,92,16,1.4)}${P.mouth(106,110,7,true)}${P.cheeks(106,104,30,5)}
+<path d="M70 54q-14 -10 -20 4M142 54q14 -10 20 4" stroke-width="2"/>
+<g class="d"><circle cx="82" cy="62" r="5" stroke-width="1.3"/><circle cx="128" cy="58" r="7" stroke-width="1.3"/><circle cx="110" cy="52" r="3.5" stroke-width="1.3"/>${P.dots([[64,150],[80,160],[98,156],[116,162],[132,154],[150,146]],1.8)}</g>`},
+{id:'whale',c:'sea',n:'לִוְיָתָן',bg:'sea',
+f:`<path d="M100 54q-10 -16 -22 -12M100 54q0 -18 6 -24M100 54q10 -16 22 -12" stroke-width="3"/>
+<path d="M30 120Q30 64 96 62Q154 62 160 104Q172 92 186 74Q184 104 172 116Q184 130 186 150Q168 140 158 126Q140 168 84 166Q30 164 30 120z" ${F('blue')}/>
+<path d="M36 132Q70 160 120 146Q96 166 66 162Q40 156 36 132z" ${F('lblue')}/>
+<path d="M92 128Q108 140 124 134Q118 150 100 146z" ${F('blue')}/>
+${P.eyes(70,104,13,1.2)}${P.mouth(70,124,8)}${P.cheeks(70,118,24,4.6)}
+<g class="d"><path d="M48 142h10M60 150h12M76 154h12M94 154h12" stroke-width="1.3"/>${P.dots([[120,80],[132,86],[126,94]],2)}</g>`},
+// ---------- vehicles
+{id:'car',c:'vehicles',n:'מְכוֹנִית',bg:'road',
+f:`<path d="M22 146V122Q24 108 44 106L66 80Q72 72 86 72H128Q142 72 148 84L164 106Q182 108 182 124V146z" ${F('red')}/>
+<path d="M74 104L88 84H106V104z" ${F('lblue')}/><path d="M114 104V84H130Q136 84 140 92L148 104z" ${F('lblue')}/>
+<path d="M22 132H182" stroke-width="2"/><rect x="104" y="112" width="12" height="4" rx="2" ${F('gray')}/><rect x="60" y="112" width="12" height="4" rx="2" ${F('gray')}/>
+<circle cx="60" cy="148" r="19" ${F('black')}/><circle cx="60" cy="148" r="9" ${F('gray')}/><circle cx="146" cy="148" r="19" ${F('black')}/><circle cx="146" cy="148" r="9" ${F('gray')}/>
+<path d="M170 114h12v10h-10z" ${F('yellow')}/><path d="M22 116h8v8h-8z" ${F('orange')}/>
+<g class="d"><path d="M110 106V140" stroke-width="1.4"/><path d="M182 118h10M182 122h12" stroke-width="1.3"/><circle cx="60" cy="148" r="3"/><circle cx="146" cy="148" r="3"/><path d="M78 92l8 -6" stroke-width="1.2"/></g>`},
+{id:'fire',c:'vehicles',n:'כַּבָּאִית',bg:'city',
+f:`<rect x="146" y="50" width="16" height="10" rx="3" ${F('blue')}/>
+<rect x="14" y="88" width="124" height="52" rx="4" ${F('red')}/>
+<path d="M130 140V62H164Q176 62 180 78L186 140z" ${F('red')}/>
+<path d="M140 70H162Q170 70 173 86H140z" ${F('lblue')}/>
+<path d="M18 74H128L124 84H22z" ${F('gray')}/><path d="M30 74V84M44 74V84M58 74V84M72 74V84M86 74V84M100 74V84M114 74V84" stroke-width="2"/>
+<circle cx="70" cy="114" r="15" ${F('yellow')}/><path d="M70 104v20M60 114h20" stroke-width="2"/>
+<rect x="96" y="98" width="30" height="30" rx="3" ${F('gray')}/>
+<circle cx="46" cy="146" r="18" ${F('black')}/><circle cx="46" cy="146" r="8" ${F('gray')}/><circle cx="156" cy="146" r="18" ${F('black')}/><circle cx="156" cy="146" r="8" ${F('gray')}/>
+<path d="M176 118h10v12h-8z" ${F('yellow')}/>
+<g class="d"><path d="M100 106h22M100 114h22M100 122h22" stroke-width="1.3"/><path d="M144 98h10" stroke-width="1.6"/><path d="M14 128H130" stroke-width="1.4"/><circle cx="46" cy="146" r="3"/><circle cx="156" cy="146" r="3"/></g>`},
+{id:'train',c:'vehicles',n:'רַכֶּבֶת',bg:'sky',
+f:`<g class="d"><circle cx="58" cy="40" r="8" ${F('white')}/><circle cx="72" cy="28" r="10" ${F('white')}/><circle cx="90" cy="18" r="12" ${F('white')}/></g>
+<rect x="48" y="52" width="24" height="9" rx="2" ${F('red')}/><rect x="52" y="60" width="16" height="28" ${F('red')}/>
+<rect x="36" y="86" width="80" height="46" rx="8" ${F('green')}/>
+<circle cx="92" cy="84" r="9" ${F('gold')}/>
+<rect x="110" y="58" width="56" height="74" rx="4" ${F('blue')}/><rect x="104" y="50" width="68" height="11" rx="3" ${F('red')}/>
+<rect x="122" y="70" width="32" height="26" rx="4" ${F('lblue')}/>
+<path d="M28 132H174V144H28z" ${F('gray')}/>
+<circle cx="58" cy="150" r="14" ${F('red')}/><circle cx="94" cy="150" r="14" ${F('red')}/><circle cx="142" cy="148" r="18" ${F('red')}/>
+<path d="M58 150H142" stroke-width="3.5"/><path d="M36 118L20 140H36z" ${F('gray')}/>
+<circle cx="26" cy="104" r="7" ${F('yellow')}/>
+<g class="d"><path d="M48 98h60M48 110h60M48 122h60" stroke-width="1.3"/><circle cx="58" cy="150" r="4"/><circle cx="94" cy="150" r="4"/><circle cx="142" cy="148" r="6"/><path d="M118 108h40" stroke-width="1.3"/></g>`},
+{id:'plane',c:'vehicles',n:'מָטוֹס',bg:'sky',
+f:`<path d="M94 92H118L104 60H88z" ${F('red')}/>
+<path d="M40 98L24 58H46L66 94z" ${F('red')}/>
+<path d="M26 104Q26 82 60 82H150Q176 82 182 102Q176 122 150 122H60Q26 122 26 104z" ${F('white')}/>
+<path d="M156 84Q170 86 176 100H156z" ${F('lblue')}/>
+<path d="M26 108H180" stroke-width="2"/><path d="M26 108Q30 122 60 122H150Q170 122 178 112z" ${F('blue')}/>
+<path d="M86 108H124L100 156H76z" ${F('red')}/>
+${[62,80,98,116,134].map(x=>`<circle cx="${x}" cy="96" r="5.5" ${F('lblue')}/>`).join('')}
+<g class="d"><path d="M88 128h20M84 138h18" stroke-width="1.3"/><path d="M30 70h10M28 78h8" stroke-width="1.2"/></g>`},
+{id:'rocket',c:'space',n:'חֲלָלִית',bg:'space',
+f:`<path d="M84 150Q76 176 94 194Q96 178 100 172Q104 178 106 194Q124 176 116 150z" ${F('orange')}/><path d="M92 150Q90 168 100 180Q110 168 108 150z" ${F('yellow')}/>
+<path d="M72 120Q52 132 50 162L78 150z" ${F('red')}/><path d="M128 120Q148 132 150 162L122 150z" ${F('red')}/>
+<path d="M100 20Q136 50 128 150H72Q64 50 100 20z" ${F('white')}/>
+<path d="M100 20Q116 34 122 52H78Q84 34 100 20z" ${F('red')}/>
+<circle cx="100" cy="86" r="16" ${F('lblue')}/><circle cx="100" cy="86" r="11" stroke-width="2"/>
+<rect x="88" y="140" width="24" height="12" rx="3" ${F('gray')}/><path d="M100 120V150" stroke-width="2"/>
+<g class="d"><path d="M80 110h40M78 130h44" stroke-width="1.3"/><circle cx="84" cy="120" r="2"/><circle cx="116" cy="120" r="2"/><path d="M94 80q4 -4 8 -2" stroke-width="1.3"/></g>`},
+{id:'astro',c:'space',n:'אַסְטְרוֹנָאוּט',bg:'space',
+f:`<rect x="128" y="96" width="22" height="40" rx="6" ${F('gray')}/>
+<rect x="76" y="158" width="20" height="30" rx="6" ${F('white')}/><rect x="104" y="158" width="20" height="30" rx="6" ${F('white')}/>
+<path d="M74 180h24v8H74zM102 180h24v8h-24z" ${F('gray')}/>
+<rect x="70" y="100" width="60" height="64" rx="16" ${F('white')}/>
+<rect x="84" y="118" width="32" height="22" rx="4" ${F('blue')}/>
+<path d="M70 110Q50 116 46 96" ${F('white')}/><path d="M72 112Q54 120 46 98L54 92Q60 108 74 104z" ${F('white')}/><circle cx="48" cy="90" r="8" ${F('white')}/>
+<path d="M130 112Q144 122 150 140L140 144Q136 130 126 122z" ${F('white')}/><circle cx="146" cy="146" r="8" ${F('white')}/>
+<circle cx="100" cy="66" r="38" ${F('white')}/>
+<ellipse cx="100" cy="68" rx="28" ry="24" ${F('lblue')}/>
+<circle cx="100" cy="70" r="19" ${F('skin')}/>
+${P.eyes(100,68,8,.95)}${P.mouth(100,78,4.5)}${P.cheeks(100,76,12,3)}
+<path d="M86 50q10 -10 26 -4" stroke="#fff" stroke-width="3"/>
+<path d="M40 74V42" stroke-width="2"/><path d="M40 42h20v12H40z" ${F('red')}/>
+<g class="d"><circle cx="92" cy="129" r="3" ${F('red')}/><circle cx="102" cy="129" r="3" ${F('yellow')}/><circle cx="112" cy="129" r="3" ${F('green')}/><path d="M74 152h52" stroke-width="1.3"/>${star(50,48,3.5,'white')}</g>`},
+{id:'planet',c:'space',n:'כּוֹכַב לֶכֶת',bg:'space',
+f:`<path d="M30 120Q20 136 44 140Q100 150 160 126Q182 116 170 106" stroke-width="2.6"/>
+<circle cx="100" cy="100" r="52" ${F('orange')}/>
+<path d="M28 116Q18 134 44 138Q100 148 158 124Q184 112 172 100Q164 106 150 110Q100 126 50 122Q34 120 34 112z" ${F('purple')}/>
+<path d="M60 70Q100 60 140 72" stroke-width="2"/>
+${P.eyes(100,90,14,1.4)}${P.mouth(100,106,7,true)}${P.cheeks(100,100,28,5)}
+<g class="d"><circle cx="70" cy="66" r="5" stroke-width="1.3"/><circle cx="130" cy="80" r="4" stroke-width="1.3"/><circle cx="76" cy="140" r="4" stroke-width="1.3"/>${star(32,40,6,'gold')}${star(170,46,8,'gold')}${star(160,170,5,'gold')}</g>`},
+// ---------- princesses and knights
+{id:'castle',c:'royal',n:'טִירָה',bg:'sky',
+f:`<path d="M100 28V10L118 16L100 22" ${F('red')}/><path d="M48 40V24L64 29L48 34" ${F('blue')}/><path d="M152 40V24L168 29L152 34" ${F('blue')}/>
+<rect x="26" y="80" width="44" height="108" ${F('gray')}/><rect x="130" y="80" width="44" height="108" ${F('gray')}/>
+<path d="M70 188V114H78V102H90V114H110V102H122V114H130V188z" ${F('gray')}/>
+<rect x="78" y="66" width="44" height="48" ${F('gray')}/>
+<path d="M20 82L48 36L76 82z" ${F('purple')}/><path d="M124 82L152 36L180 82z" ${F('purple')}/><path d="M72 68L100 24L128 68z" ${F('pink')}/>
+<path d="M84 188V158Q100 136 116 158V188z" ${F('brown')}/>
+<path d="M40 130V114Q48 104 56 114V130z" ${F('yellow')}/><path d="M144 130V114Q152 104 160 114V130z" ${F('yellow')}/><path d="M92 100V86Q100 76 108 86V100z" ${F('yellow')}/>
+<path d="M60 188Q100 178 140 188" ${F('blue')}/>
+<g class="d"><path d="M26 148H70M26 166H70M130 148H174M130 166H174M48 148V166M152 148V166M70 140H84M116 140H130M38 98h20M142 98h20" stroke-width="1.3"/><path d="M100 160V188" stroke-width="1.3"/><circle cx="108" cy="174" r="2"/>${P.heart(100,48,5,'red')}</g>`},
+{id:'unicorn',c:'royal',n:'חַד קֶרֶן',bg:'rainbow',
+f:`<path d="M146 112Q178 108 176 140Q186 156 170 164Q166 140 148 132z" ${F('pink')}/>
+<rect x="74" y="140" width="15" height="46" rx="6" ${F('white')}/><rect x="96" y="144" width="15" height="42" rx="6" ${F('white')}/><rect x="122" y="144" width="15" height="42" rx="6" ${F('white')}/><rect x="140" y="140" width="15" height="46" rx="6" ${F('white')}/>
+<path d="M74 180h15v6H74zM96 180h15v6H96zM122 180h15v6h-15zM140 180h15v6h-15z" ${F('gold')}/>
+<ellipse cx="114" cy="128" rx="44" ry="26" ${F('white')}/>
+<path d="M62 124Q60 100 64 80L92 74Q96 100 100 122z" ${F('white')}/>
+<path d="M30 70Q34 44 62 44Q86 46 86 70Q86 88 64 92Q50 94 40 90Q26 86 30 70z" ${F('white')}/>
+<ellipse cx="38" cy="82" rx="11" ry="9" ${F('lpink')}/><circle cx="34" cy="80" r="1.6" fill="#222" stroke="none"/><circle cx="42" cy="80" r="1.6" fill="#222" stroke="none"/>
+<path d="M58 46L64 10L74 48z" ${F('gold')}/>
+<path d="M66 44L74 30L80 46z" ${F('white')}/>
+<path d="M82 46Q104 52 96 72Q112 80 100 98Q114 108 104 124Q90 116 88 100Q78 88 80 72Q72 58 82 46z" ${F('purple')}/>
+<path d="M60 40Q70 34 82 46Q72 46 66 52z" ${F('pink')}/>
+${P.eye(58,66,1.3,true)}<path d="M50 88q4 3 8 0"/>
+<g class="d"><path d="M61 36l8 -3M62 26l7 -3M63 18l6 -2" stroke-width="1.3"/><path d="M88 64q6 2 8 8M92 86q6 2 6 8" stroke-width="1.3"/>${star(120,118,5,'white')}${star(136,132,4,'white')}</g>`},
+{id:'dragon',c:'royal',n:'דְּרָקוֹן',bg:'castle',
+f:`<path d="M140 166Q182 172 176 132L190 120L168 124Q172 158 136 150z" ${F('green')}/>
+<path d="M68 116Q28 82 36 140Q48 128 66 140z" ${F('purple')}/><path d="M140 116Q180 82 172 140Q160 128 142 140z" ${F('purple')}/>
+<ellipse cx="80" cy="184" rx="15" ry="8" ${F('green')}/><ellipse cx="128" cy="184" rx="15" ry="8" ${F('green')}/>
+<ellipse cx="104" cy="140" rx="40" ry="44" ${F('green')}/>
+<ellipse cx="104" cy="146" rx="23" ry="31" ${F('yellow')}/>
+<path d="M80 50L84 30L94 48zM128 50L124 30L114 48z" ${F('yellow')}/>
+<path d="M98 42l6 -10l6 10z" ${F('orange')}/>
+<circle cx="104" cy="78" r="32" ${F('green')}/>
+<ellipse cx="104" cy="96" rx="19" ry="12" ${F('lblue')}/><circle cx="97" cy="93" r="2" fill="#222" stroke="none"/><circle cx="111" cy="93" r="2" fill="#222" stroke="none"/>
+${P.eyes(104,72,13,1.25)}${P.mouth(104,102,7)}${P.cheeks(104,88,27)}
+<g class="d"><path d="M86 128h36M84 142h40M86 156h36M88 170h32" stroke-width="1.3"/><path d="M56 104l6 8M50 118l8 4M152 104l-6 8M158 118l-8 4" stroke-width="1.2"/><path d="M146 156l6 -2M158 158l6 -4" stroke-width="1.2"/></g>`},
+{id:'crown',c:'royal',n:'כֶּתֶר',bg:'castle',nm:1,
+f:`<path d="M34 150L26 62L66 100L100 44L134 100L174 62L166 150z" ${F('gold')}/>
+<rect x="30" y="148" width="140" height="28" rx="6" ${F('purple')}/>
+<circle cx="26" cy="60" r="8" ${F('red')}/><circle cx="100" cy="40" r="9" ${F('blue')}/><circle cx="174" cy="60" r="8" ${F('red')}/>
+<path d="M100 108l10 14l-10 14l-10 -14z" ${F('red')}/><circle cx="64" cy="128" r="7" ${F('blue')}/><circle cx="136" cy="128" r="7" ${F('blue')}/>
+<circle cx="60" cy="162" r="5" ${F('white')}/><circle cx="80" cy="162" r="5" ${F('white')}/><circle cx="100" cy="162" r="5" ${F('white')}/><circle cx="120" cy="162" r="5" ${F('white')}/><circle cx="140" cy="162" r="5" ${F('white')}/>
+<g class="d"><path d="M46 136l6 -6M150 136l-6 -6" stroke-width="1.3"/>${star(100,84,6,'white')}${star(46,106,4,'white')}${star(154,106,4,'white')}</g>`},
+// ---------- dinosaurs
+{id:'trex',c:'dinos',n:'טִי רֶקְס',bg:'savanna',o:'M46 74Q48 42 80 42L110 44Q124 46 122 62L110 66L116 74L96 76Q96 88 104 98Q130 102 150 128Q170 148 196 150Q172 166 140 160L134 188H116L116 166Q104 168 92 164L90 188H72L74 158Q56 140 60 112Q48 98 46 74z',
+f:`<path d="M58 48l-6 -6l10 0M70 44l-2 -10l8 6M84 42l2 -10l6 9" ${F('orange')}/>
+{O}<path d="M74 118Q84 150 112 152Q128 130 114 104Q96 100 74 118z" ${F('yellow')}/>
+<circle cx="80" cy="58" r="7" fill="#222" stroke="none"/><circle cx="82" cy="55" r="2.4" fill="#fff" stroke="none"/>
+<path d="M98 110q12 2 14 14M104 106q10 0 12 8" stroke-width="2.2"/><path d="M96 68l4 5l4 -5l4 5"/>
+<ellipse cx="82" cy="70" rx="4.5" ry="3" ${F('lpink')} stroke-width="1.2"/>
+<g class="d"><circle cx="124" cy="126" r="5" ${F('green')}/><circle cx="142" cy="140" r="4" ${F('green')}/><circle cx="134" cy="112" r="3.5" ${F('green')}/><path d="M86 130h20M90 142h18" stroke-width="1.3"/><path d="M118 186h18M72 186h18" stroke-width="1.3"/></g>`,ok:'green'},
+{id:'longneck',c:'dinos',n:'דִּינוֹזָאוּר צַוָּארוֹן',bg:'forest',o:'M24 186L30 150Q30 120 62 112Q92 104 110 112Q118 82 120 46Q122 26 140 24Q160 26 160 40Q152 46 140 48Q136 90 134 120Q150 130 160 150Q180 162 198 156Q182 178 150 168L148 188H132L132 170H78L76 188H60L60 168Q46 166 40 156L38 188z',
+f:`{O}<circle cx="143" cy="33" r="4.2" fill="#222" stroke="none"/><circle cx="144" cy="31" r="1.4" fill="#fff" stroke="none"/><path d="M150 42q4 2 7 -1"/>
+<path d="M64 116Q96 108 120 124Q100 150 64 140z" ${F('yellow')}/>
+<g class="d"><circle cx="80" cy="130" r="6" ${F('green')}/><circle cx="100" cy="128" r="4.5" ${F('green')}/><circle cx="92" cy="140" r="3.5" ${F('green')}/><path d="M124 60l7 2M123 80l8 2M121 100l9 2" stroke-width="1.3"/><path d="M60 184h14M132 184h14" stroke-width="1.3"/></g>`,ok:'lblue'},
+{id:'trice',c:'dinos',n:'טְרִיצֶרָטוֹפְּס',bg:'forest',
+f:`<path d="M150 136Q180 140 194 128Q182 152 150 152z" ${F('orange')}/>
+<rect x="74" y="148" width="20" height="38" rx="7" ${F('orange')}/><rect x="98" y="152" width="18" height="34" rx="7" ${F('orange')}/><rect x="124" y="152" width="18" height="34" rx="7" ${F('orange')}/><rect x="142" y="148" width="20" height="38" rx="7" ${F('orange')}/>
+<ellipse cx="116" cy="130" rx="46" ry="32" ${F('orange')}/>
+<path d="${bumps(60,92,36,11,7)}" ${F('yellow')}/><circle cx="60" cy="92" r="26" stroke-width="1.6"/>
+<path d="M24 100Q26 70 52 70Q78 72 80 96Q78 122 52 124Q30 122 24 100z" ${F('orange')}/>
+<path d="M58 72L64 44L70 74zM40 74L40 52L50 72z" ${F('white')}/><path d="M24 98L10 96L24 90z" ${F('white')}/>
+${P.eye(46,94,1.25)}<path d="M28 108q6 6 14 4"/>
+<g class="d"><path d="M100 112q8 -4 14 2M118 104q8 -4 14 2M134 116q8 -4 14 2M108 128q8 -4 14 2" stroke-width="1.3"/><path d="M76 184h16M100 184h14M126 184h14M144 184h16" stroke-width="1.2"/></g>`},
+// ---------- holidays
+{id:'menorah',c:'holidays',n:'חֲנֻכִּיָּה',bg:'night',
+f:`<path d="M68 188H132L120 170H80z" ${F('gold')}/><rect x="94" y="104" width="12" height="68" ${F('gold')}/>
+<path d="M14 96H186L180 110H20z" ${F('gold')}/>
+${[0,1,2,3,5,6,7,8].map(i=>{const x=18+i*19.8;return `<rect x="${x}" y="66" width="11" height="30" rx="2" ${F(i%2?'blue':'lblue')}/><path d="M${x+5.5} 62c-8 -9 0 -17 0 -21c0 4 8 12 0 21z" ${F('yellow')}/>`}).join('')}
+<rect x="94" y="48" width="12" height="48" rx="2" ${F('red')}/><path d="M100 44c-8 -9 0 -17 0 -21c0 4 8 12 0 21z" ${F('yellow')}/>
+<g class="d">${star(100,140,11,'blue')}<path d="M24 103h152" stroke-width="1.3"/>${[0,1,2,3,5,6,7,8].map(i=>{const x=18+i*19.8;return `<path d="M${x+3} 76l5 4M${x+3} 84l5 4" stroke-width="1.1"/>`}).join('')}</g>`},
+{id:'dreidel',c:'holidays',n:'סְבִיבוֹן',bg:'night',nm:1,o:'M92 40H108V70H140V130L100 176L60 130V70H92z',
+f:`<path d="M140 70L160 60V118L140 130z" ${F('lblue')}/><path d="M60 70L80 60H160L140 70z" ${F('lblue')}/>
+<rect x="92" y="32" width="16" height="30" rx="4" ${F('red')}/>
+{O}<text x="100" y="120" text-anchor="middle" font-size="50" font-family="Rubik,Arial" font-weight="800" fill="#fff" stroke-width="2.6">נ</text>
+<g class="d">${star(150,92,5,'gold')}<path d="M64 138l-6 6M136 138l6 6M146 82v26" stroke-width="1.3"/></g>`,ok:'blue'},
+{id:'apple',c:'holidays',n:'תַּפּוּחַ בִּדְבַשׁ',bg:'room',
+f:`<path d="M116 102H184L178 172Q150 184 122 172z" ${F('gold')}/><ellipse cx="150" cy="102" rx="34" ry="9" ${F('orange')}/>
+<path d="M126 106Q130 120 136 108Q142 124 148 108Q154 120 160 108" ${F('orange')}/>
+<path d="M128 138h44" stroke-width="2"/>
+<path d="M150 96V60" stroke-width="3"/><ellipse cx="150" cy="58" rx="7" ry="9" ${F('brown')}/><path d="M143 54h14M143 62h14" stroke-width="1.4"/>
+<path d="M60 74Q30 60 22 96Q16 140 46 160Q58 168 70 160Q82 168 94 160Q124 140 118 96Q110 60 80 74Q70 78 60 74z" ${F('red')}/>
+<path d="M70 76Q66 56 74 44" stroke-width="3"/><path d="M74 54Q90 40 104 50Q90 64 74 54z" ${F('green')}/>
+${P.eyes(70,110,12,1.15)}${P.mouth(70,124,6)}${P.cheeks(70,120,24)}
+<g class="d"><path d="M86 72q6 6 6 14" stroke="#fff" stroke-width="3"/><path d="M136 152h28M140 162h20" stroke-width="1.3"/>${P.heart(150,124,5,'red')}<path d="M82 52l14 0" stroke-width="1.2"/></g>`},
+{id:'flag',c:'holidays',n:'דֶּגֶל יִשְׂרָאֵל',bg:'sky',nm:1,
+f:`<rect x="34" y="40" width="6" height="150" rx="3" ${F('brown')}/><circle cx="37" cy="36" r="6" ${F('gold')}/>
+<path d="M40 48Q90 36 120 48Q150 60 180 48V136Q150 148 120 136Q90 124 40 136z" ${F('white')}/>
+<path d="M40 60Q90 48 120 60Q150 72 180 60V72Q150 84 120 72Q90 60 40 72z" ${F('blue')}/>
+<path d="M40 112Q90 100 120 112Q150 124 180 112V124Q150 136 120 124Q90 112 40 124z" ${F('blue')}/>
+<path d="M110 76L124 100H96zM110 108L96 84H124z" stroke="#222" stroke-width="3"/>
+<g class="d">${P.dots([[60,170],[150,172]],1.6)}<path d="M20 190h40" stroke-width="1.3"/></g>`},
+{id:'clown',c:'holidays',n:'לֵיצָן לְפוּרִים',bg:'room',
+f:`<path d="M66 188L76 120H124L134 188z" ${F('yellow')}/>
+<path d="M76 124Q56 140 58 162M124 124Q144 140 142 162" stroke-width="2.6"/><circle cx="58" cy="166" r="8" ${F('white')}/><circle cx="142" cy="166" r="8" ${F('white')}/>
+<path d="M84 188v-6h12v6M104 188v-6h12v6" ${F('red')}/>
+<path d="${bumps(100,114,24,12,6)}" ${F('lblue')}/>
+<circle cx="70" cy="80" r="14" ${F('orange')}/><circle cx="130" cy="80" r="14" ${F('orange')}/><circle cx="64" cy="92" r="9" ${F('orange')}/><circle cx="136" cy="92" r="9" ${F('orange')}/>
+<circle cx="100" cy="80" r="29" ${F('skin')}/>
+<path d="M76 58L100 8L124 58z" ${F('purple')}/><circle cx="100" cy="8" r="7" ${F('yellow')}/><path d="M74 58H126" stroke-width="3"/>
+${P.eyes(100,74,11,1.1)}<circle cx="100" cy="86" r="7" ${F('red')}/><path d="M84 94Q100 110 116 94z" ${F('red')}/>
+<circle cx="100" cy="146" r="6" ${F('red')}/><circle cx="100" cy="168" r="6" ${F('blue')}/>
+<g class="d">${star(92,38,4,'gold')}${star(108,26,3.5,'gold')}<path d="M80 64l6 -4M120 64l-6 -4" stroke-width="1.3"/><path d="M80 140l8 0M112 160l8 0M84 170l6 6M116 136l4 6" stroke-width="1.3"/></g>`},
+// ---------- birthday
+{id:'cake',c:'party',n:'עוּגַת יוֹם הֻלֶּדֶת',bg:'party',nm:1,
+f:`<ellipse cx="100" cy="180" rx="76" ry="10" ${F('white')}/>
+<path d="M36 120H164V176Q100 186 36 176z" ${F('pink')}/>
+<path d="M36 120Q40 134 50 124Q56 138 66 124Q74 138 82 124Q90 138 100 124Q108 138 118 124Q126 138 134 124Q142 138 150 124Q158 134 164 120" ${F('white')}/>
+<path d="M54 76H146V122H54z" ${F('lblue')}/>
+<path d="M54 76Q58 88 66 80Q72 90 80 80Q86 90 94 80Q100 90 108 80Q114 90 122 80Q128 90 136 80Q142 88 146 76" ${F('white')}/>
+${[72,100,128].map((x,i)=>`<rect x="${x-4}" y="48" width="8" height="28" rx="2" ${F(['yellow','purple','green'][i])}/><path d="M${x} 44c-6 -7 0 -13 0 -16c0 3 6 9 0 16z" ${F('orange')}/>`).join('')}
+<g class="d">${P.heart(64,150,6,'red')}${P.heart(100,156,6,'red')}${P.heart(136,150,6,'red')}${P.dots([[64,100],[84,108],[116,98],[134,108],[100,104]],2)}<path d="M68 56l8 6M96 56l8 6M124 56l8 6" stroke-width="1.1"/></g>`},
+{id:'gift',c:'party',n:'מַתָּנָה וּבָלוֹנִים',bg:'party',
+f:`<path d="M40 60Q42 120 60 140M70 52Q66 110 64 140M150 54Q144 110 120 142" stroke-width="1.8"/>
+<ellipse cx="40" cy="44" rx="18" ry="22" ${F('red')}/><ellipse cx="72" cy="32" rx="17" ry="21" ${F('yellow')}/><ellipse cx="152" cy="38" rx="18" ry="22" ${F('blue')}/>
+<path d="M36 66l8 0l-4 -6zM68 53l8 0l-4 -6zM148 60l8 0l-4 -6z" fill="#222" stroke="none"/>
+<rect x="56" y="118" width="96" height="68" rx="4" ${F('purple')}/>
+<rect x="50" y="102" width="108" height="20" rx="4" ${F('purple')}/>
+<rect x="96" y="102" width="16" height="84" ${F('yellow')}/>
+<path d="M104 102Q80 70 70 90Q72 104 104 102zM104 102Q128 70 138 90Q136 104 104 102z" ${F('yellow')}/>
+<g class="d"><path d="M34 32q4 -6 10 -4M66 20q4 -6 10 -4M146 26q4 -6 10 -4" stroke="#222" stroke-width="1.4"/>${star(76,150,6,'pink')}${star(132,160,6,'pink')}${star(130,136,4,'pink')}${star(74,172,4,'pink')}</g>`},
+];
+
+const CATS=[['tales','אַגָּדוֹת'],['friends','הַחֲבֵרִים שֶׁלָּנוּ'],['animals','חַיּוֹת'],['farm','בַּחַוָּה'],['sea','בַּיָּם'],['vehicles','כְּלֵי רֶכֶב'],['space','חָלָל'],['royal','נְסִיכוֹת וּטִירוֹת'],['dinos','דִּינוֹזָאוּרִים'],['holidays','חַגִּים'],['party','יוֹם הֻלֶּדֶת']];
+const COL={skin:'#ffe0c4',yellow:'#ffd54f',gold:'#ffb300',orange:'#ffa94d',red:'#ef5350',pink:'#f48fb1',lpink:'#f8c8da',purple:'#b39ddb',blue:'#5ea8f0',lblue:'#bfe1ff',green:'#7fcf7f',dgreen:'#3f9f52',brown:'#a97c5b',gray:'#b7c2cc',white:'#ffffff',black:'#4a4a4a'};
+const CBN=[['yellow','צָהֹב',['yellow','gold']],['orange','כָּתֹם',['orange']],['red','אָדֹם',['red']],['pink','וָרֹד',['pink','lpink']],['purple','סָגֹל',['purple']],['blue','כָּחֹל',['blue','lblue']],['green','יָרֹק',['green','dgreen']],['brown','חוּם',['brown']],['gray','אָפֹר',['gray']],['black','שָׁחֹר',['black']]];
+
+
+// builds the drawing svg for an item. L: 0 easy, 1 hard. v: variant. mode: 'page'|'tile'|'cbn'|'dots'|'half'|'diff'
+function silhouette(s){
+  // keep only closed colorable shapes, white, no inner lines: used under the drawing to give a bold outer contour
+  return s.replace(/<(path|circle|ellipse|rect|polygon)\b([^>]*?)\/>/g,(m,t,a)=>/fill="\{/.test(a)?`<${t}${a.replace(/fill="\{\w+\}"/,'fill="#fff"')}/>`:'')
+          .replace(/<text[\s\S]*?<\/text>/g,'');
+}
+function compose(it,L,v,mode,SC,COL,opt){
+  opt=opt||{};
+  let f=it.f;
+  const fillOf=k=>mode=='tile'?COL[k]:'#fff';
+  const O=it.o?`<path d="${it.o}" fill="{${it.ok}}"/>`:'';
+  f=f.replace('{O}',mode=='dots'?`<path class="dotpath" d="${it.o}" fill="none" stroke="none"/>`:O);
+  if(!L)f=f.replace(/<g class="d">[\s\S]*?<\/g>/g,'');
+  if(opt.drop)opt.drop.forEach(id=>{f=f.replace(new RegExp(`<g class="x${id}">[\\s\\S]*?<\\/g>`),'')});
+  f=f.replace(/<g class="x\d">/g,'<g>');
+  const mir=(v%2==1)&&!it.nm;
+  const sw=L?1.9:2.6, fat=L?6:8.5;
+  const T=mir?'transform="translate(200 0) scale(-1 1)"':'';
+  const fig=`<g ${T} stroke-width="${fat}">${silhouette(f)}</g><g ${T}>${f}</g>`;
+  let out;
+  if(L){
+    let sc=SC[it.bg]?SC[it.bg](v):'';
+    sc=`<g stroke-width="${fat*.62}">${silhouette(sc)}</g>`+sc;
+    out=`<g stroke-width="${sw*0.85}">${sc}</g><g transform="translate(${28+(v%3-1)*6} 50) scale(.74)" stroke-width="${sw/0.74}">${fig}</g>`;
+  } else out=`<g stroke-width="${sw}">${fig}</g>`;
+  const tag=mode=='cbn'?(m,k)=>`fill="#fff" data-k="${k}"`:(m,k)=>`fill="${fillOf(k)}"`;
+  out=out.replace(/fill="\{(\w+)\}"/g,tag);
+  const wrap=(x,extra,c)=>`<g fill="none" stroke="${c||'#222'}" stroke-linecap="round" stroke-linejoin="round" ${extra||''}>${x}</g>`;
+  const faint=x=>x.replace(/fill="#222"/g,'fill="#bbb"').replace(/stroke="#222"/g,'stroke="#bbb"').replace(/stroke-width="([\d.]+)"/g,(m,w)=>`stroke-width="${Math.min(+w,2.4)}"`);
+  if(mode=='trace')return wrap(faint(out),'stroke-dasharray="3 4"','#9a9a9a');
+  if(mode=='half'){
+    const left=mir?'hr':'hl',right=mir?'hl':'hr';
+    return `<defs><clipPath id="hl"><rect x="-20" y="-20" width="120" height="240"/></clipPath><clipPath id="hr"><rect x="100" y="-20" width="120" height="240"/></clipPath></defs>`+
+      wrap(out,`clip-path="url(#${right})"`)+wrap(faint(out),`clip-path="url(#${left})" stroke-dasharray="2.5 4"`,'#bbb')+
+      `<path d="M100 4V196" stroke="#222" stroke-width="1.2" stroke-dasharray="6 5"/>`;
+  }
+  return wrap(out);
+}
+
+
+// TV characters: only official free printable pages (coloring, activities, crafts). No game sites.
+const PW='https://images.ctfassets.net/47xts72n4555/',PA='https://assets.ctfassets.net/47xts72n4555/';
+const KAN='https://www.kan.org.il/media/',HOP='https://hop.co.il/creation/';
+const DB='https://books.disney.com/content/uploads/';
+const TV=[
+{id:'paw',n:'מפרץ ההרפתקאות',e:'🐶',bg:'#5ea8f0',src:'האתר הרשמי של PAW Patrol',pages:[
+ ['img','צ׳ייס, מרשל ורבל במכוניות',PW+'67mOMkSAEl7Be7Q1o4MD5v/ca523cc56e45048bb14d88eae245d3bd/6733c2594c22e39c31c55870_PAW_-_Colouring_Sheets_2024_-_Marshall_Chase_Rubble_Rescue_Wheels__1_.jpg'],
+ ['img','צ׳ייס',PW+'67taqLwYTfHIHDWci9J8y2/6a46ffd5498e9496612c929abc043397/6733c163c3a2b3f428a1d517_PAW_-_Colouring_Sheets_2024_-_Chase_Rescue_Wheels.jpg'],
+ ['img','מרשל',PW+'4hDK8Hy7NKDKuNlbeNOXbr/a569a039ded95d60cc4fdd53052a0196/6733c156d60fdd621c0f60fb_PAW_-_Colouring_Sheets_2024_-_Marshall_Rescue_Wheels.jpg'],
+ ['img','חורף וחג',PW+'2A3bO8SX54RFMTlrvIemXZ/02d44ac43ecf2aecb1baaacf630eca25/6733c70f0a66241832519a44_Colouring_Sheet_-_PAW_Winter.jpg'],
+ ['img','מצילים דינוזאורים',PW+'AEdIzxxW9qUK5RYg0UKYQ/9172876982dc04ccc2ed93a248873a6b/6733c688d4bb9c8057a42730_Colouring_Sheet_-_Can-t_Saving_Dinos.jpg'],
+ ['img','רכבי הדינו',PW+'2eVverTvv4BgcTvxf8Mg67/df26c4350461d5bb690dfa5e64a32969/6733c6d844b8ea82773d55ce_Colouring_Sheet_-_Dino_3_-_Vehicles.jpg'],
+ ['img','רקס',PW+'1mLhcokHe8D1M2d73JzpGg/d0a1179a66fea95b14723979eabd2e33/6733c554d08d0c6e48be10f7_Meet_Rex_-_Colouring_Sheet.jpg'],
+ ['img','כל הכלבלבים בתחפושות',PW+'4donEBZJHfR4xG2gSxxmFX/c9f465a15b06667747f45c14aab8bf44/6733c1147241e7886d259a0d_PAW_-_Colouring_Sheets_2024_-_Halloween.jpg'],
+ ['img','מרשל, סקיי וצ׳ייס בתחפושות',PW+'3iLzmE00WXlU2LpfqZ4gb4/e8c65c20bda3bcdf73d210a61ef097ff/6733c40529df76947daf99bd_Paw_-_Halloween_Colouring_Sheet.jpg'],
+ ['img','כלבלבי הג׳ונגל 1',PW+'bf5E9FGIoEmhwJ4mPlALj/9849e5e09e724f6d3950288b26c13f2b/6733c279500492bf7488bd16_S23_PAW-Colouring_Sheets_Jungle-1.jpg'],
+ ['img','כלבלבי הג׳ונגל 2',PW+'5cSan5KuTvYXaiP59LIDQz/25ce1752715778519f328c39b7d2d8aa/6733c26f1af6a9f0488e2f16_S23_PAW-Colouring_Sheets_Jungle-2.jpg'],
+ ['img','כלבלבי הים 1',PW+'4r5HVFvxSzkK7MdJGDX7Mh/4b7738466eab58181b0905b58acf49f5/6733c2a4097717a532f8b525_S23_PAW-Colouring_Sheets_Aqua-1.jpg'],
+ ['img','כלבלבי הים 2',PW+'4U8SlgP9ZR5st2mah03CW9/0c3dd2c0f6624adb6e727c59a9e3c2b7/6733c296278798a3a2e1ccc5_S23_PAW-Colouring_Sheets_Aqua-2.jpg'],
+ ['img','אבירי ההצלה 1',PW+'631D4uxLJtQZyhhHVnItpW/2defc3bef04b8260c0453acfddf8ed26/6411f2a004d853e2ed8edaa4_Paw_Patrol_Rescue_Knights_f22_gr_2222-p-1080.jpg'],
+ ['img','אבירי ההצלה 2',PW+'2fG9zvhAVXNZjMKzEdbOKA/20cf76ab7f201167d26f5d1b5a724c9b/6733c33e3b1e38a0aac34512_Paw_Patrol_Rescue_Knights_f22_gr_3.jpg'],
+ ['img','כלבלבי האופנועים 1',PW+'3iWIFDpz1eTzOUHRFfU9CM/0c03aa4df2ce894a5bc2236808db46de/6733c3bbcafced97fa2af22b_MotoPups_gr_colour.jpg'],
+ ['img','כלבלבי האופנועים 2',PW+'6FqhZpB7OnCo5rsN1TQe3w/cf7bed5d2ea9ca1e96c2854d2cbef4ae/6411e860f8ff26092f077562_MotoPups_gr_3-p-800.jpg'],
+ ['img','כלבלבי האופנועים 3',PW+'7d1c99hMuBt2Q7xDh8uCGw/8c84bb10f1d83b4d77d5d60f86127de1/6733c392aa624aec62e9a2e2_MotoPups333_gr_4.jpg'],
+ ['img','כלבלבי האופנועים 4',PW+'3MIw4y59BFisVYvDHaUIV2/8b930074dbd1eddef4c4526aeaa0e13d/6733c3c6670e81182059700b_MotoPups4444444444_gr_2.jpg'],
+ ['pdf','גיבורים באימון',PA+'6QKTtM8nfb66AMCFhqM4K9/ccc5d02ab95e1b24d18e13645d0d5782/673f9d36e36caa10a60c13cc_PAW_Activity_COLOURING__1_.pdf'],
+ ['pdf','המגדל וצ׳ייס',PA+'6rnpCVmy0QdFQkBUt8A3Xb/66964075e25cd4af2b727e544521e0af/6733c2f6d19b7050f47259ea_2Pagine_da_colorare_PawPatrol_Flat.pdf'],
+ ['pdf','הצלת דינוזאורים',PA+'1RwjbgtOX7L0uSot6YHQY9/c9b6ccc30d4db6983d8e9fe88df90063/6733c3271854390ced4f1ec1_Dino-Rescue_Flat.pdf'],
+ ['pdf','סרט הדינו: כל החבורה',PA+'36eWiOAJBQD2yMmgAzJ6vF/565dec5689f3f4f871ae55ca197fbaaa/012601_PAW_M3_BX_Activity_Sheets_1_updated.pdf'],
+ ['pdf','סרט הדינו: טימי',PA+'5ZXJmFYAX1NRG4DtM41nBR/eb8b4f820810f04526330e188455a94b/012601_PAW_M3_BX_Activity_Sheets_2.pdf'],
+ ['pdf','סרט הדינו: עוד דף קבוצתי',PA+'3wVGhe8W9z2KZI3tPIlmx0/aebb6386eca7a5e3afaa489e53b3817b/012601_PAW_M3_BX_Activity_Sheets_5.pdf'],
+ ['act','מצאו 5 הבדלים',PA+'5MEeAyWOhNxXJwgoBUsXb6/733c0c17fbf95eac2e820b06fac18bf5/012601_PAW_M3_BX_Activity_Sheets_4.pdf'],
+ ['act','כמה דינוזאורים?',PA+'1MJ4TnWpF13lnWZVuGJ7Im/fed090f3fc2cebd5db0c0800afd45e7b/012601_PAW_M3_BX_Activity_Sheets_6.pdf'],
+ ['act','מבוך: למצוא את רובארב',PA+'51MpX4NUZxfVs18Fj2w3h8/1ee5fb0f96fbdbbabd98134f37174254/012601_PAW_M3_BX_Activity_Sheets_3.pdf'],
+ ['act','מבוך מפרץ ההרפתקאות',PW+'QjTkszH1c3eRAHxbLXE1P/d9a704a4fbc3eb88502c1863fa6140de/67473b655895dea7a9f24ba4_PAWPatrol-Maze_2.jpg'],
+ ['act','מסכות כלבלבים לגזירה',PA+'4Eqkl0YVEu40RI4KX072Zr/f88ffc19d103e59e5ec63954b080d8b1/PAW_Activity_MASK.pdf'],
+ ['act','תעודת גיבור',PA+'6ee2qQrnhggfsDNyPmkthO/d96dd1ec666c5c8268138908dd512c9b/673f9ce3d20d5a57ae7a8df0_PAW_Activity_CERTIFICATE.pdf']]},
+{id:'gabby',n:'גבי ובית הבובות',e:'🐱',bg:'#f48fb1',src:'DreamWorks',pages:[
+ ['pdf','חוברת דפי צביעה של גבי','https://tv.dreamworks.com/downloads/gabby/DW2021_Gabby_ColoringPages_Complete.pdf'],
+ ['act','סופרים תמונות','https://tv.dreamworks.com/printables/Gabby/activity/CountThePictures_8.5x11_DreamworksJr.pdf'],
+ ['act','תפריט המטבח של קייקי','https://tv.dreamworks.com/printables/Gabby/activity/CakeyCabinetMenu_11x8.5_DreamworksJr.pdf'],
+ ['act','קיר ציורים לבית הבובות','https://tv.dreamworks.com/printables/Gabby/activity/DollhouseArtWall_8.5x11_DreamworksJr.pdf'],
+ ['act','אוזני חתול לגזירה','https://tv.dreamworks.com/downloads/gabby/DWJR_GabbyDH_CraftPDF_KittyEars_05_MB.pdf'],
+ ['act','פאזל בית הבובות','https://tv.dreamworks.com/downloads/gabby/DWJR_Gabby_CraftPDF_DOLLHOUSEPUZZLE_complete.pdf']]},
+{id:'cind',n:'סינדרלה',e:'👠',bg:'#bfe1ff',src:'Disney',pages:[
+ ['pdf','סינדרלה, דף צביעה ל 100 שנות דיסני','https://d23.com/app/uploads/2023/03/AoCD100_Pg46.pdf'],
+ ['pdf','הטירה של סינדרלה','https://cdn1.parksmedia.wdprapps.disney.com/media/blog/wp-content/uploads/2021/09/Cinderella-Castle-50.pdf'],
+ ['pdf','דפי צביעה של נסיכות דיסני',DB+'2020/04/Princess-Coloring-Pages.pdf']]},
+{id:'snow',n:'שלגיה',e:'🍎',bg:'#ffd0cc',src:'Disney',note:'לשלגיה יש מעט מאוד דפים רשמיים להדפסה. החוברת של הנסיכות היא הדבר הקרוב ביותר.',pages:[
+ ['pdf','דפי צביעה של נסיכות דיסני',DB+'2020/04/Princess-Coloring-Pages.pdf']]},
+{id:'frozen',n:'אלזה ואנה',e:'❄️',bg:'#bfe1ff',src:'Disney',pages:[
+ ['act','ערכת פעילויות של לשבור את הקרח','https://books.disney.com/content/uploads/2019/10/Frozen_ActivityKit_FINAL1.pdf'],
+ ['act','דפי פעילות של לשבור את הקרח 2',DB+'2020/04/Frozen-2-Activity-Sheets.pdf'],
+ ['act','צביעה ויצירה של לשבור את הקרח','https://cdn1.parksmedia.wdprapps.disney.com/media/blog/wp-content/uploads/2020/03/Frozen-Color-Craft-Activities.pdf']]},
+{id:'mickey',n:'מיקי מאוס',e:'🐭',bg:'#ffd54f',src:'Disney',pages:[
+ ['act','דפי משחק של חברי דיסני ג׳וניור',DB+'2022/10/Disney-Junior-Friends-Play-Pages.pdf'],
+ ['act','דפי ולנטיין עם מיקי, מיני ודונלד',DB+'2023/02/Disney-Junior-Friends-Valentines-Play-Pages.pdf'],
+ ['act','דפי חג של דיסני ג׳וניור',DB+'2022/12/Disney-Junior-Friends-Holiday-Play-Pages.pdf'],
+ ['act','דפי אביב של דיסני ג׳וניור',DB+'2023/04/Disney-Junior-and-Friends-Spring-2023.pdf']]},
+{id:'donald',n:'דונלד דאק',e:'🦆',bg:'#5ea8f0',src:'Disney',note:'לדונלד אין דפי צביעה רשמיים משלו. הוא מופיע בדפים של מיקי והחברים.',pages:[
+ ['act','דפי ולנטיין עם מיקי, מיני ודונלד',DB+'2023/02/Disney-Junior-Friends-Valentines-Play-Pages.pdf'],
+ ['act','דפי חג של דיסני ג׳וניור',DB+'2022/12/Disney-Junior-Friends-Holiday-Play-Pages.pdf']]},
+{id:'kan',n:'כאן חינוכית',e:'📺',bg:'#7fcf9f',src:'כאן',pages:[
+ ['pdf','לבד בבית',KAN+'144ls1dw/לבד-בבית.pdf'],
+ ['pdf','שלי הכובשת',KAN+'lqikwdyq/שלי-הכובשת.pdf'],
+ ['pdf','כראמל',KAN+'jt0dowwc/כראמל_דף-צביעה.pdf'],
+ ['pdf','מלון הוטל',KAN+'a24dlowi/מלון-הוטל_דף-צביעה.pdf'],
+ ['pdf','ילדי בית העץ',KAN+'nv0j3jrg/ילדי-בית-העץ_דף-צביעה.pdf'],
+ ['pdf','הבאר',KAN+'egpfyf3i/הבאר_דף-צביעה.pdf'],
+ ['pdf','עיר המספרים',KAN+'dv0pvg1y/עיר-המספרים_דף-צביעה.pdf'],
+ ['pdf','פרפר נחמד',KAN+'4rbbl1vz/פרפר-נחמד.pdf'],
+ ['pdf','קפה עמליה',KAN+'kzjfugvq/קפה-עמליה.pdf']]},
+{id:'hop',n:'ערוץ הופ',e:'🎈',bg:'#ffa94d',src:'הופ',pages:[
+ ['web','יובל המבולבל',HOP+'%D7%93%D7%A3-%D7%A6%D7%91%D7%99%D7%A2%D7%94-%D7%99%D7%95%D7%91%D7%9C-%D7%9E%D7%95%D7%A4%D7%99%D7%A2-%D7%95%D7%9E%D7%A0%D7%92%D7%9F/'],
+ ['web','גבי, האתגר הגדול',HOP+'%D7%93%D7%A3-%D7%A6%D7%91%D7%99%D7%A2%D7%94-%D7%92%D7%91%D7%99-%D7%94%D7%90%D7%AA%D7%92%D7%A8-%D7%94%D7%92%D7%93%D7%95%D7%9C/'],
+ ['web','רובו רובוט',HOP+'%D7%93%D7%A3-%D7%A6%D7%91%D7%99%D7%A2%D7%94-%D7%A8%D7%95%D7%91%D7%95-%D7%A8%D7%95%D7%91%D7%95%D7%98-%D7%94%D7%90%D7%AA%D7%92%D7%A8-%D7%94%D7%92%D7%93%D7%95%D7%9C/'],
+ ['web','סימון ואחיו אדם',HOP+'%D7%93%D7%A3-%D7%A6%D7%91%D7%99%D7%A2%D7%94-%D7%A1%D7%99%D7%9E%D7%95%D7%9F-%D7%A1%D7%99%D7%9E%D7%95%D7%9F-%D7%95%D7%90%D7%97%D7%99%D7%95-%D7%90%D7%93%D7%9D/'],
+ ['web','זאביק קורא',HOP+'%D7%96%D7%90%D7%91%D7%99%D7%A7-%D7%A7%D7%95%D7%A8%D7%90-%D7%93%D7%A3-%D7%A6%D7%91%D7%99%D7%A2%D7%94-1/'],
+ ['web','סבא דוליטל',HOP+'%D7%93%D7%A3-%D7%A6%D7%91%D7%99%D7%A2%D7%94-%D7%A1%D7%91%D7%90-%D7%93%D7%95%D7%9C%D7%99%D7%98%D7%9C/'],
+ ['web','עוד דפי צביעה של הופ','https://hop.co.il/%D7%9C%D7%95%D7%91%D7%99-%D7%99%D7%A6%D7%99%D7%A8%D7%94/']]}
+];
+
+
+(function(){
+const $=id=>document.getElementById(id);
+const st={cat:'tales',id:'cind',L:0,mode:'page',v:0};
+let favs=[];try{favs=JSON.parse(localStorage.getItem('tz-favs')||'[]')}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('tz-favs',JSON.stringify(favs))}catch(e){}};
+const allCats=[['favs','❤ האהובים שלנו'],...CATS];
+let tvSel=null;
+const byId=id=>ITEMS.find(i=>i.id===id);
+const strip=s=>s.replace(/[֑-ׇ]/g,'');
+function svgWrap(inner,cls){return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" ${cls?'class="'+cls+'"':''}>${inner}</svg>`}
+
+function drawCats(){
+ $('cats').innerHTML=allCats.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${st.cat==k}">${n}</button>`).join('');
+}
+function drawGrid(){
+ const list=st.cat==='favs'?ITEMS.filter(i=>favs.includes(i.id)):ITEMS.filter(i=>i.c===st.cat);
+ if(!list.length){$('grid').innerHTML='<p class="hint" style="grid-column:1/-1">עוד אין כאן ציורים. לוחצים על הלב הקטן בפינה של ציור כדי להוסיף אותו לכאן.</p>';return}
+ $('grid').innerHTML=list.map(it=>`<div class="tile" role="button" tabindex="0" data-id="${it.id}" aria-pressed="${st.id==it.id}"><button class="heart${favs.includes(it.id)?' on':''}" data-h="${it.id}" aria-label="לאהובים" aria-pressed="${favs.includes(it.id)}">${favs.includes(it.id)?'❤':'♡'}</button>${svgWrap(compose(it,0,0,'tile',SC,COL))}<span>${strip(it.n)}</span></div>`).join('');
+}
+const KIND={img:'דף צביעה, תמונה',pdf:'דף צביעה, קובץ PDF',act:'פעילות או יצירה',web:'דף צביעה באתר'};
+function drawTV(){
+ $('tvchars').innerHTML=TV.map(c=>`<button class="chip" data-tv="${c.id}" aria-pressed="${tvSel===c.id}">${c.e} ${c.n}</button>`).join('');
+ const c=TV.find(x=>x.id===tvSel);
+ if(!c){$('tv').innerHTML='';return}
+ const cnt=c.pages.length;
+ $('tv').innerHTML=`<p class="hint" style="margin:0 0 6px">${cnt} דפים מהאתר הרשמי של ${c.src}. כל דף נפתח בלשונית חדשה, ומשם מדפיסים.</p>`+(c.note?`<p class="hint" style="margin:0 0 6px">${c.note}</p>`:'')+
+ `<div class="tvp">${c.pages.map(([k,t,u])=>`<a href="${encodeURI(decodeURI(u))}" target="_blank" rel="noopener"><b>${t}</b><span class="kind">${KIND[k]} ↗</span></a>`).join('')}</div>`;
+}
+function syncOpts(){
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===st.L));
+ const it=byId(st.id),dotsOk=!!it.o;
+ if(st.mode==='dots'&&!dotsOk)st.mode='page';
+ document.querySelectorAll('[data-m]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===st.mode);if(b.dataset.m==='dots')b.disabled=!dotsOk});
+ $('dotsHint').textContent=dotsOk?'':'חיבור נקודות זמין כרגע לדג, לסביבון ולדינוזאורים.';
+ const card=st.mode==='card';$('cardRow').hidden=!card;$('cardTo').hidden=!card;
+}
+function render(){
+ syncOpts();
+ const it=byId(st.id);
+ const mode=st.mode==='card'?'page':st.mode;
+ const kid=$('kid').value.trim().replace(/[<>&"]/g,'');
+ let h='';
+ if(st.mode==='card'){
+  const to=$('to').value.trim().replace(/[<>&"]/g,'');
+  h=`<div class="card-front"><h2 class="p-title card-title">${$('greet').value}</h2><div class="p-art">${svgWrap(compose(it,st.L,st.v,'page',SC,COL),'art')}</div></div>`+
+   `<div class="card-fold"><span>✂ מקפלים כאן לחצי</span></div>`+
+   `<div class="card-in"><div>${to?`ל<b>${to}</b>`:'ל'} <span class="ln" style="display:inline-block;width:55%;vertical-align:bottom"></span></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div style="text-align:left">באהבה, ${kid?`<b>${kid}</b>`:'<span class="ln" style="display:inline-block;width:40%;vertical-align:bottom"></span>'}</div></div>`+
+   '<div class="p-foot">צובעים בכיף</div>';
+  $('paper').innerHTML=h;return;
+ }
+ if($('showTitle').checked)h+=`<h2 class="p-title">${it.n}</h2>`;
+ if(kid||$('showDate').checked)h+=`<div class="p-name">${kid?`<div>הדף של <b>${kid}</b></div>`:''}${$('showDate').checked?'<div>תאריך: <span>&nbsp;</span></div>':''}</div>`;
+ h+=`<div class="p-art">${svgWrap(compose(it,st.L,st.v,mode,SC,COL),'art')}</div>`;
+ if(st.mode==='cbn')h+='<div class="legend" id="legend"></div>';
+ h+='<div class="p-foot">צובעים בכיף</div>';
+ $('paper').innerHTML=h;
+ const svg=$('paper').querySelector('svg.art');
+ if(st.mode==='cbn')numberRegions(svg);
+ if(st.mode==='dots')placeDots(svg,it);
+}
+function toRoot(svg,el){return svg.getScreenCTM().inverse().multiply(el.getScreenCTM())}
+function numberRegions(svg){
+ const els=[...svg.querySelectorAll('[data-k]')];
+ const groupOf=k=>CBN.findIndex(g=>g[2].includes(k));
+ const used=new Set(),ov=document.createElementNS('http://www.w3.org/2000/svg','g');
+ const minA=st.L?70:120,fs=st.L?7.5:10;
+ const placed=[];
+ els.forEach((el,i)=>{
+  const g=groupOf(el.dataset.k);if(g<0)return;
+  let bb;try{bb=el.getBBox()}catch(e){return}
+  const M=toRoot(svg,el);
+  const sc=Math.hypot(M.a,M.b);
+  if(bb.width*bb.height*sc*sc<minA)return;
+  let best=null,bd=1e9;
+  const cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;
+  for(let a=1;a<10;a++)for(let b=1;b<10;b++){
+   const x=bb.x+bb.width*a/10,y=bb.y+bb.height*b/10;
+   if(!el.isPointInFill(new DOMPoint(x,y)))continue;
+   const P=new DOMPoint(x,y).matrixTransform(M);
+   let cover=false;
+   for(let j=i+1;j<els.length&&!cover;j++){const o=els[j];const Mi=toRoot(svg,o).inverse();if(o.isPointInFill(P.matrixTransform(Mi)))cover=true}
+   if(!cover){svg.querySelectorAll('[fill="#222"]').forEach(o=>{if(cover||!o.isPointInFill)return;const Mi=toRoot(svg,o).inverse();if(o.isPointInFill(P.matrixTransform(Mi)))cover=true})}
+   if(cover)continue;
+   if(placed.some(q=>Math.hypot(q.x-P.x,q.y-P.y)<fs*1.4))continue;
+   const d=Math.hypot(x-cx,y-cy);if(d<bd){bd=d;best=P}
+  }
+  if(!best)return;
+  placed.push(best);used.add(g);
+  const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+  t.setAttribute('x',best.x.toFixed(1));t.setAttribute('y',(best.y+fs*.36).toFixed(1));t.setAttribute('font-size',fs);t.setAttribute('text-anchor','middle');t.setAttribute('font-weight','700');t.setAttribute('fill','#222');t.setAttribute('font-family','Rubik,Arial');
+  t.textContent=g+1;ov.appendChild(t);
+ });
+ svg.appendChild(ov);
+ $('legend').innerHTML=[...used].sort((a,b)=>a-b).map(g=>`<span><i>${g+1}</i><span class="sw" style="background:${COL[CBN[g][0]]}"></span>${CBN[g][1]}</span>`).join('');
+}
+function placeDots(svg,it){
+ const ns='http://www.w3.org/2000/svg';
+ const p=svg.querySelector('path.dotpath');if(!p)return;
+ const M=toRoot(svg,p),len=p.getTotalLength(),n=st.L?24:12,fs=st.L?6.5:9,r=st.L?1.6:2.4;
+ const ov=document.createElementNS(ns,'g');
+ for(let k=0;k<n;k++){
+  const q=p.getPointAtLength(len*k/n),P=new DOMPoint(q.x,q.y).matrixTransform(M);
+  const c=document.createElementNS(ns,'circle');c.setAttribute('cx',P.x);c.setAttribute('cy',P.y);c.setAttribute('r',k?r:r*1.5);c.setAttribute('fill','#222');ov.appendChild(c);
+  const q2=p.getPointAtLength(len*k/n+0.5),P2=new DOMPoint(q2.x,q2.y).matrixTransform(M);
+  let nx=-(P2.y-P.y),ny=P2.x-P.x;const nl=Math.hypot(nx,ny)||1;nx/=nl;ny/=nl;
+  const t=document.createElementNS(ns,'text');t.setAttribute('x',(P.x+nx*fs).toFixed(1));t.setAttribute('y',(P.y+ny*fs+fs*.35).toFixed(1));t.setAttribute('font-size',fs);t.setAttribute('text-anchor','middle');t.setAttribute('fill','#222');t.setAttribute('font-family','Rubik,Arial');t.textContent=k+1;ov.appendChild(t);
+ }
+ svg.appendChild(ov);
+}
+function pick(id){st.id=id;st.v=0;drawGrid();render()}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;st.cat=b.dataset.c;drawCats();drawGrid();if(st.cat!=='favs'){const f=ITEMS.find(i=>i.c===st.cat);if(f)pick(f.id)}});
+$('grid').addEventListener('click',e=>{
+ const h=e.target.closest('[data-h]');
+ if(h){e.stopPropagation();const id=h.dataset.h;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];saveFavs();drawGrid();return}
+ const t=e.target.closest('[data-id]');if(t)pick(t.dataset.id);
+});
+$('grid').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('[data-id]');if(t){e.preventDefault();pick(t.dataset.id)}}});
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{st.L=+b.dataset.l;render()});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;render()});
+['kid','showTitle','showDate','to'].forEach(id=>$(id).addEventListener('input',render));
+$('greet').addEventListener('change',render);
+$('tvchars').addEventListener('click',e=>{const b=e.target.closest('[data-tv]');if(!b)return;tvSel=tvSel===b.dataset.tv?null:b.dataset.tv;drawTV()});
+$('variant').onclick=()=>{st.v=(st.v+1)%6;render()};
+$('rand').onclick=()=>{let it;do{it=ITEMS[Math.floor(Math.random()*ITEMS.length)]}while(ITEMS.length>1&&it.id===st.id);st.cat=it.c;st.v=Math.floor(Math.random()*6);const ms=['page','page','page','cbn','trace','half'].concat(it.o?['dots']:[]);if(st.mode!=='card')st.mode=ms[Math.floor(Math.random()*ms.length)];drawCats();pick(it.id)};
+$('print').onclick=()=>{try{window.print()}catch(e){}if(window.self===window.top)return;const m=$('msg');m.style.display='block';m.textContent='אם חלון ההדפסה לא נפתח, זה בגלל שזו תצוגה מקדימה בתוך Claude. באתר עצמו ההדפסה עובדת.';setTimeout(()=>m.style.display='none',7000)};
+window.addEventListener('resize',()=>{clearTimeout(window.__rt);window.__rt=setTimeout(render,200)});
+drawCats();drawGrid();drawTV();render();
+})();
+</script>
+</body>
+</html>
